@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PO ŠPAGI</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+Garamond:wght@400;600&family=Forum&family=Josefin+Sans:wght@300;400;600&family=Marcellus&family=Montserrat:wght@300;400;600&family=Playfair+Display&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js");</script>
+<style>
+  :root {
+    --cacao: #372618;
+    --olive: #7C725C;
+    --clay: #BFAC8F;
+    --linen: #D3CEBF;
+    --cacao-2: #5a4330;
+    --olive-2: #9b9378;
+    --clay-2: #d6c9ae;
+    --linen-2: #e9e5da;
+    --paper: #f5f2ec;
+    --ink: #372618;
+    --muted: #6e5f4f;
+    --font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --photo: url("pozadina.jpg");
+  }
+
+  [hidden] { display: none !important; }
+
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+    background-color: var(--linen);
+    background-image:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%),
+      radial-gradient(ellipse 80% 50% at 80% 100%, rgba(191,172,143,0.45) 0%, rgba(191,172,143,0) 70%),
+      linear-gradient(175deg, var(--linen-2) 0%, var(--linen) 45%, var(--clay-2) 100%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(245,242,236,0.70), rgba(245,242,236,0.70)),
+      var(--bg-img, var(--photo)) center / cover no-repeat;
+  }
+
+  h1, h2, h3 { font-family: var(--font); font-weight: normal; color: var(--cacao); }
+  h1 { margin: 0 0 18px; font-size: 30px; letter-spacing: 0.5px; }
+  h2 { margin: 0 0 14px; }
+  h3 { margin: 0 0 8px; font-size: 18px; }
+
+  .layout { display: flex; gap: 20px; align-items: flex-start; }
+  body.locked .layout { display: none; }
+  .main { flex: 1; min-width: 0; }
+  .side { width: 330px; flex-shrink: 0; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto;
+          background: rgba(245,242,236,0.96); border: 1px solid var(--clay); border-radius: 14px; padding: 14px;
+          box-shadow: 0 8px 24px rgba(55,38,24,0.10); }
+  .side hr { border: none; border-top: 1px solid var(--clay); margin: 12px 0; }
+  .side img { width: 100%; max-height: 220px; object-fit: contain; background: var(--linen-2); border-radius: 8px; display: block; }
+  .dd { border: 1px solid var(--clay); border-radius: 10px; padding: 10px 12px; margin: 10px 0; background: var(--linen-2); }
+  .dd > summary { cursor: pointer; color: var(--cacao); font-size: 15px; letter-spacing: 0.5px; }
+  .dd2 { border: 1px solid var(--clay); border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: var(--paper); }
+  .dd2 > summary { cursor: pointer; color: var(--cacao); font-size: 14px; letter-spacing: 0.5px; }
+  .dd.etz { background: #fff; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; max-width: 900px; }
+  .tile { border: none; cursor: pointer; font: inherit; text-align: left; padding: 16px 16px 14px;
+          min-height: 120px; display: flex; align-items: flex-end; text-decoration: none; color: inherit;
+          border-radius: 4px; box-shadow: 0 6px 16px rgba(55,38,24,0.12); transition: transform .15s ease; }
+  .tile:nth-child(3n+2) { min-height: 150px; }
+  .tile:nth-child(4n+3) { min-height: 100px; }
+  .tile:hover { transform: translateY(-3px); }
+  .tlabel { font-size: 17px; letter-spacing: 0.3px; line-height: 1.3; }
+
+  .t-cacao  { background: var(--cacao);  color: var(--linen-2); }
+  .t-cacao2 { background: var(--cacao-2); color: var(--linen-2); }
+  .t-olive  { background: var(--olive);  color: var(--paper); }
+  .t-olive2 { background: var(--olive-2); color: var(--ink); }
+  .t-clay   { background: var(--clay);   color: var(--ink); }
+  .t-clay2  { background: var(--clay-2); color: var(--ink); }
+  .t-linen  { background: var(--linen);  color: var(--ink); }
+  .t-linen2 { background: var(--paper);  color: var(--ink); }
+
+  .sec { background: rgba(245,242,236,0.94); border-radius: 14px; padding: 22px; max-width: 900px;
+         box-shadow: 0 8px 24px rgba(55,38,24,0.10); overflow-x: auto; border: 1px solid var(--clay); }
+  .back { padding: 7px 14px; border: 1px solid var(--olive); border-radius: 8px; background: var(--paper);
+          color: var(--cacao); cursor: pointer; font: inherit; font-size: 14px; margin-bottom: 16px; }
+  .back:hover { background: var(--linen); }
+
+  .f { display: flex; flex-direction: column; margin-bottom: 12px; }
+  label { font-size: 14px; margin-bottom: 4px; color: var(--muted); }
+  input, textarea, select { padding: 9px; border: 1px solid var(--clay); border-radius: 8px; font: inherit;
+                    background: #fff; color: var(--ink); max-width: 100%; box-sizing: border-box; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--olive-2); border-color: var(--olive); }
+  textarea { min-height: 70px; resize: vertical; width: 100%; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  table.wide td { font-size: 13px; padding: 5px 6px; border-bottom: 1px solid var(--linen); vertical-align: middle; }
+  td input { width: 100%; box-sizing: border-box; }
+  .tot { font-weight: bold; margin-top: 12px; line-height: 1.7; }
+  .room { border-top: 1px solid var(--linen); padding-top: 16px; margin-top: 16px; }
+  .upl { display: inline-block; padding: 9px 14px; border: 1px dashed var(--olive); border-radius: 8px;
+         cursor: pointer; font-size: 14px; margin: 0 6px 10px 0; background: var(--linen-2); color: var(--cacao); }
+  .upl input { display: none; }
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+  .thumb img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; display: block; }
+  .nac img { width: 100%; max-height: 260px; object-fit: contain; background: var(--linen-2); border-radius: 8px; }
+  .medrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+  .medrow audio { flex: 1; min-width: 200px; }
+  .rm { width: 100%; margin-top: 4px; padding: 5px; border: 1px solid var(--clay); border-radius: 6px;
+        background: #fff; color: var(--ink); cursor: pointer; font: inherit; font-size: 12px; }
+  .del { padding: 5px 10px; border: 1px solid #b98c7a; border-radius: 6px; background: #fff; color: #7a3b2a;
+         cursor: pointer; font: inherit; font-size: 12px; }
+  .cb { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 15px; }
+  .cb input { width: auto; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { padding: 10px 16px; border: none; border-radius: 8px; background: var(--cacao); color: var(--linen-2);
+         cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
+  .btn:hover { background: var(--cacao-2); }
+  .hint { font-size: 13px; color: var(--muted); }
+  .num { width: 90px; }
+  .kat-admin { border: 1px solid var(--clay); border-radius: 10px; padding: 12px 14px; margin: 14px 0; background: var(--linen-2); }
+  .kat-admin summary { cursor: pointer; color: var(--cacao); font-size: 15px; }
+  .kat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+  .kat-grid .f { margin-bottom: 0; }
+  .kat-req { border-top: 1px solid var(--linen); margin-top: 18px; padding-top: 14px; }
+  .calnav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .calgrid .day { padding: 10px 0; border: 1px solid var(--clay); border-radius: 6px; background: #fff;
+                  font: inherit; cursor: pointer; color: var(--ink); }
+  .calgrid .has { background: var(--clay-2); font-weight: bold; }
+  .calgrid .sel { outline: 2px solid var(--olive); }
+  #printArea { display: none; }
+
+  .izg-sw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .izg-sw button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--clay); cursor: pointer; padding: 0; }
+  .colrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; font-size: 14px; }
+  .colpick { width: 56px; height: 34px; padding: 2px; border: 1px solid var(--clay); border-radius: 6px; background: #fff; cursor: pointer; }
+
+  /* Prijava i pretplata */
+  .gate { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+          padding: 20px; background: rgba(245,242,236,0.97); }
+  .gate-box { background: #fff; border: 1px solid var(--clay); border-radius: 14px; padding: 26px; width: 100%;
+              max-width: 380px; box-shadow: 0 8px 24px rgba(55,38,24,0.10); }
+  .gate-box h2 { text-align: center; letter-spacing: 1px; }
+  .linkbtn { background: none; border: none; color: var(--olive); text-decoration: underline; cursor: pointer;
+             font: inherit; font-size: 14px; padding: 0; }
+  .userbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;
+             font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    .side { order: -1; width: 100%; position: static; max-height: none; }
+  }
+  @media (max-width: 600px) {
+    body { padding: 14px; }
+    h1 { font-size: 24px; }
+    .tile { min-height: 90px; font-size: 16px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sec { padding: 16px; }
+    .gal { grid-template-columns: repeat(2, 1fr); }
+    input, textarea, select { font-size: 16px; }
+    .calgrid .day { padding: 12px 0; }
+  }
+
+  @media print {
+    body { background: #fff !important; }
+    body::before { display: none; }
+    body > *:not(#printArea) { display: none !important; }
+    #printArea { display: block !important; background: #fff; color: #000; }
+    #printArea td { border-bottom: 1px solid #ccc; padding: 4px; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="authGate" class="gate" hidden>
+  <div class="gate-box">
+    <h2>PO ŠPAGI</h2>
+    <div id="authMsg" class="hint" style="text-align:center;min-height:18px;margin-bottom:8px"></div>
+
+    <div id="pane-login">
+      <div class="f"><label for="lMail">E-mail</label><input id="lMail" type="email" autocomplete="email"></div>
+      <div class="f"><label for="lPass">Lozinka</label><input id="lPass" type="password" autocomplete="current-password"></div>
+      <div class="btns"><button class="btn" id="btnLogin">Prijava</button></div>
+      <p class="hint" style="margin-top:14px">Nemate račun? <button class="linkbtn" id="toReg">Registrirajte se</button></p>
+    </div>
+
+    <div id="pane-reg" hidden>
+      <div class="f"><label for="rMail">E-mail</label><input id="rMail" type="email" autocomplete="email"></div>
+      <div class="f"><label for="rPass">Lozinka (najmanje 6 znakova)</label><input id="rPass" type="password" autocomplete="new-password"></div>
+      <div class="btns"><button class="btn" id="btnReg">Registracija</button></div>
+      <p class="hint" style="margin-top:14px">Već imate račun? <button class="linkbtn" id="toLogin">Prijavite se</button></p>
+    </div>
+
+    <div id="pane-pay" hidden>
+      <p class="hint" style="text-align:center">Prijavljeni ste kao <b id="payMail"></b>, ali pristup još nije aktivan.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href="https://buy.stripe.com/7sYfZg1xFgbo3561389Zm01" target="_blank" rel="noopener">Kupi pristup</a>
+        <button class="del" id="btnRecheck">Već sam platio, provjeri</button>
+      </div>
+      <div class="btns" style="justify-content:center"><button class="linkbtn" id="btnLogout2">Odjava</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="userBar" class="userbar" hidden>
+  <span>Prijavljeni ste kao <b id="userMail"></b></span>
+  <button class="del" id="btnLogout">Odjava</button>
+</div>
+
+<h1>PO ŠPAGI</h1>
+
+<div class="layout">
+  <div class="main"><div id="content"></div></div>
+  <aside class="side" id="side"></aside>
+</div>
+<div id="printArea"></div>
+
+<script>
+const KEY = "planer-renovacije-v2";
+const BG_KEY = "planer-pozadina";
+const PROJ_KEY = "planer-projekti";
+const ACT_KEY = "planer-aktivni";
+const IZG_KEY = "planer-izgled";
+const MAX_IMG = 10;
+const MAX_FOTO = 20;
+const ZAHTJEV_EMAIL = "smartprojectingdoo@gmail.com";
+
+const TONES = [
+  "t-cacao", "t-clay", "t-olive2", "t-linen2", "t-cacao2",
+  "t-linen", "t-olive", "t-clay2", "t-linen2"
+];
+
+const moodRooms = [
+  ["m1", "Kuhinja"], ["m2", "Dnevni boravak"], ["m3", "Blagovaonica"], ["m4", "Hodnik"],
+  ["m5", "Spavaća soba 1"], ["m6", "Spavaća soba 2"], ["m7", "Kupaonica"], ["m8", "Terasa / balkon"]
+];
+
+const ROOM_FIELDS = [
+  ["k1", "Što ostavljam u prostoru?"],
+  ["k2", "Što želim promijeniti?"],
+  ["k3", "Što kupujem novo?"],
+  ["k4", "Izvedba: oblik, korpus, obloge (npr. kuhinja: radna ploča, vratnice)"],
+  ["k5", "Rasvjeta"],
+  ["k6", "Podne i zidne obloge (vrsta, dekor, dimenzije, količina)"],
+  ["k7", "Namještaj (dimenzije, materijal, broj komada)"],
+  ["k8", "Tehnika i sanitarije (npr. pećnica, ploča, napa, perilica)"],
+  ["k9", "Stolarija i vrata (dimenzije, materijal, boja)"],
+  ["k10", "Mjere i napomene za crtanje (zid do zida, visine utičnica i prekidača)"]
+];
+
+const TRGOVINE = ["Interlamp", "Bonami", "Max Moris", "Ostalo"];
+
+const FONTS = [
+  ["", "Palatino (standardni)"], ["Forum", "Forum"], ["Cinzel", "Cinzel"], ["Marcellus", "Marcellus"],
+  ["Cormorant Garamond", "Cormorant Garamond"], ["Playfair Display", "Playfair Display"],
+  ["Josefin Sans", "Josefin Sans"], ["Montserrat", "Montserrat"], ["Raleway", "Raleway"]
+];
+
+const sections = [
+  { id: "osnovno", title: "Osnovni podaci", kind: "fields", short: true, fields: [
+    ["ime", "Ime i prezime"], ["tel", "Kontakt broj"], ["mail", "Kontakt e-mail"],
+    ["adresa", "Adresa objekta"], ["grad", "Grad"], ["kcz", "K.Č.Z."], ["kat", "Kat"],
+    ["vrsta", "Vrsta objekta"], ["legal", "Akt o legalnosti"], ["vlasnik", "Vlasnik objekta"]
+  ]},
+  { id: "planiranje", title: "Planiranje", children: [
+    { id: "ciljevi", title: "Ciljevi i planiranje", kind: "fields", fields: [
+      ["c1", "Zašto krećem u renovaciju?"],
+      ["c2", "Kako planiram osigurati budžet?"],
+      ["c3", "Do kada planiram završiti?"],
+      ["c4", "Što sve planiram izmijeniti u prostoru?"],
+      ["c5", "Planiram li objekt nakon renovacije iznajmljivati?"],
+      ["c6", "Planiram li objekt nakon renovacije prodati?"],
+      ["c7", "Hoću li angažirati stručne osobe? Koje?"],
+      ["c8", "Kada planiram izmjeru postojećeg stanja i tko će je raditi?"],
+      ["c9", "Kada planiram novoprojektirano stanje i tko će ga raditi?"],
+      ["c10", "Gdje tražim inspiraciju za moodboard?"],
+      ["c11", "Hoće li biti potrebno mijenjati instalacije ili rušiti zidove?"],
+      ["c12", "Kako sam osmislila/osmislio tijek radova i opremanja?"]
+    ]},
+    { id: "budzet", title: "Budžet", kind: "budget", fields: [] },
+    { id: "financije", title: "Financiranje", kind: "fields", fields: [
+      ["f1", "Ušteđevina: kako planiram uštedjeti?"],
+      ["f2", "Kredit / kartice: kako ću ostvariti kredit?"],
+      ["f3", "Pozajmice: kod koga ću pozajmiti novac?"],
+      ["f4", "Plan vraćanja novca (kredit/kartice i pozajmice)"]
+    ]},
+    { id: "radovi_prov", title: "Radovi i provjera", kind: "fields", fields: [
+      ["z1", "Radovi koje izvode izvođači"],
+      ["z2", "Radovi koje izvodim sam/a"],
+      ["z3", "Susjedi obaviješteni o radovima (kada)?"],
+      ["z4", "Odvoz krupnog otpada: organiziran?"],
+      ["z5", "Ako me neće biti na montaži, tko me zamjenjuje (ime i kontakt)?"],
+      ["z6", "Provjera montaže i isporučenog namještaja (kontakti, rok popravka)"]
+    ]}
+  ]},
+  { id: "moodboard", title: "Moodboard", kind: "mood", fields: [] },
+  { id: "prostorije", title: "Prostorije", kind: "rooms", fields: [] },
+  { id: "radovi", title: "Radovi", children: [
+    { id: "troskovnik", title: "Troškovnik (građevinsko-obrtnički radovi i instalacije)", kind: "troskovnik", fields: [] },
+    { id: "situacije", title: "Situacije (privremeni obračuni)", kind: "situacije", fields: [] }
+  ]},
+  { id: "gradiliste", title: "Gradilište", children: [
+    { id: "zabiljeske", title: "Zabilješke", kind: "zapisi", fields: [] },
+    { id: "kalendar", title: "Kalendar", kind: "kalendar", fields: [] }
+  ]},
+  { id: "dokumentacija", title: "Dokumentacija", children: [
+    { id: "ponude", title: "Ponude", kind: "docs", cat: "ponude", fields: [] },
+    { id: "ugovori", title: "Ugovori", kind: "docs", cat: "ugovori", fields: [] },
+    { id: "prilozi", title: "Prilozi", kind: "docs", cat: "prilozi", fields: [] }
+  ]},
+  { id: "katalog", title: "Katalog i zahtjev za ponudu", kind: "catalog", fields: [] },
+  { id: "izvoz", title: "Uvoz, izvoz i slanje", kind: "export", fields: [] },
+  { id: "sudionici", title: "Sudionici u gradnji i trgovine / opremanje", children: [
+    { id: "sudionici_lista", title: "Sudionici u gradnji", kind: "sudionici", fields: [] },
+    { id: "bonami", title: "Bonami", url: "https://www.bonami.hr" },
+    { id: "interlamp", title: "Interlamp", url: "https://www.interlamp.hr" },
+    { id: "maxmoris", title: "Max Moris", url: "https://www.max-moris.hr" }
+  ]}
+];
+
+const budgetItems = [
+  "Građevinski radovi", "Elektroinstalacije", "Vodovod i odvod", "Grijanje / bojler",
+  "Stolarija i vrata", "Podne i zidne obloge", "Kuhinja", "Tehnika", "Rasvjeta i dekor", "Namještaj"
+];
+
+const exportItems = [
+  { cb: "ex_osn",  sec: "osnovno",     label: "Osnovni podaci",       def: true },
+  { cb: "ex_kuh",  sec: "prostorije",  label: "Prostorije",           def: true },
+  { cb: "ex_rad",  sec: "radovi_prov", label: "Radovi i provjera",    def: false },
+  { cb: "ex_mood", sec: "moodboard",   label: "Moodboard (bilješke)", def: false },
+  { cb: "ex_bud",  sec: "budzet",      label: "Budžet",               def: false },
+  { cb: "ex_tro",  sec: "troskovnik",  label: "Troškovnik",           def: false },
+  { cb: "ex_sit",  sec: "situacije",   label: "Situacije",            def: false }
+];
+
+// ----- Helpers -----
+const newId = p => p + Math.random().toString(36).slice(2, 9);
+const today = () => new Date().toISOString().slice(0, 10);
+const esc = x => String(x ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function set(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+const openSet = new Set(["projekt"]);
+
+function findSec(id) {
+  for (const s of sections) {
+    if (s.id === id) return s;
+    const c = (s.children || []).find(x => x.id === id);
+    if (c) return c;
+  }
+  return null;
+}
+function allTiles() {
+  const out = [];
+  sections.forEach(s => { out.push(s.title); (s.children || []).forEach(c => out.push(c.title)); });
+  moodRooms.forEach(m => out.push(m[1]));
+  return out;
+}
+
+// ----- Navigacija -----
+let cur = null;      // id glavnog izbornika
+let sub = null;      // id podizbornika
+let room = null;     // id prostorije
+let calY = new Date().getFullYear();
+let calM = new Date().getMonth();
+let calSel = today();
+
+// ----- Izgled (boje i font) -----
+let izg = JSON.parse(localStorage.getItem(IZG_KEY) || "{}");
+izg.color = izg.color || {};
+izg.swatches = izg.swatches || [];
+let izgCur = "all:tiles";
+
+function saveIzg() { localStorage.setItem(IZG_KEY, JSON.stringify(izg)); }
+
+function sideKeys() {
+  return [["side:projekt", "PROJEKT"], ["side:izgled", "IZGLED"], ["side:nacrti", "NACRTI"],
+          ...data.etaze.map(f => ["side:f-" + f.id, "Etaža: " + f.naziv])];
+}
+
+function textFor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#372618" : "#f5f2ec";
+}
+
+function setTarget(key, c) {
+  if (key === "all:tiles") allTiles().forEach(l => izg.color["tile:" + l] = c);
+  else if (key === "all:side") sideKeys().forEach(([k]) => izg.color[k] = c);
+  else izg.color[key] = c;
+  saveIzg();
+}
+
+function applyCustomFontCSS() {
+  let st = document.getElementById("izg-font");
+  if (!st) { st = document.createElement("style"); st.id = "izg-font"; document.head.appendChild(st); }
+  st.textContent = izg.customFont ? `@font-face { font-family: "PlanerMojFont"; src: url("${izg.customFont}"); }` : "";
+}
+
+function applyIzgled() {
+  const root = document.documentElement.style;
+  const fam = (izg.font === "custom" && izg.customFont) ? "PlanerMojFont" : izg.font;
+  if (fam) root.setProperty("--font", `"${fam}", serif`);
+  else root.removeProperty("--font");
+
+  document.querySelectorAll(".grid .tile").forEach(el => {
+    const label = el.querySelector(".tlabel")?.textContent.trim();
+    const c = label ? izg.color["tile:" + label] : null;
+    el.style.background = c || "";
+    el.style.color = c ? textFor(c) : "";
+  });
+
+  document.querySelectorAll("#side details.dd").forEach(d => {
+    const c = izg.color["side:" + d.dataset.open];
+    d.style.background = c || "";
+    d.style.color = c ? textFor(c) : "";
+    const s = d.querySelector(":scope > summary");
+    if (s) s.style.color = c ? textFor(c) : "";
+  });
+}
+
+function boyeHTML() {
+  const targets = [
+    ["all:tiles", "Sve pločice (izbornici)"],
+    ["all:side", "Svi izbornici (desno)"],
+    ...allTiles().map(l => ["tile:" + l, "Pločica: " + l]),
+    ...sideKeys().map(([k, l]) => [k, "Izbornik: " + l])
+  ];
+  const swatches = izg.swatches.map(c =>
+    `<button data-izg-sw="${c}" style="background:${c}" title="${c}"></button>`).join("");
+  return `
+    <div class="f"><label for="izgTarget">Što mijenjam</label>
+      <select id="izgTarget">${targets.map(([v, l]) =>
+        `<option value="${v}" ${v === izgCur ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+    <div class="colrow"><span>Boja (bilo koja)</span>
+      <input type="color" id="izgColor" class="colpick" value="${izg.color[izgCur] || "#7C725C"}"></div>
+    <div class="btns"><button class="btn" data-izg-save>Spremi boju u moje boje</button></div>
+    ${swatches ? `<div class="izg-sw">${swatches}</div>` : ""}
+    <div class="btns"><button class="del" data-izg-reset>Vrati standardne boje</button></div>`;
+}
+
+function fontHTML() {
+  const fontOpts = FONTS.map(([v, l]) =>
+    `<option value="${v}" ${izg.font === v ? "selected" : ""}>${esc(l)}</option>`).join("") +
+    (izg.customFont ? `<option value="custom" ${izg.font === "custom" ? "selected" : ""}>Moj font: ${esc(izg.customName || "")}</option>` : "");
+  return `
+    <div class="f"><label for="izgFont">Font</label>
+      <select id="izgFont">${fontOpts}</select></div>
+    <label class="upl">+ Učitaj svoj font (.ttf, .otf, .woff; do 1,5 MB)
+      <input type="file" accept=".ttf,.otf,.woff" class="fileFont"></label>`;
+}
+
+// ----- Projekti -----
+let projects = JSON.parse(localStorage.getItem(PROJ_KEY) || "null") || [{ id: "p0", naziv: "Projekt 1" }];
+let curPid = localStorage.getItem(ACT_KEY);
+if (!projects.some(p => p.id === curPid)) curPid = projects[0].id;
+const mine = r => (r.pid || "p0") === curPid;
+
+function pKey(id) { return id === "p0" ? KEY : "planer-projekt-" + id; }
+
+function normalize(d) {
+  d.troskovnik = d.troskovnik || [];
+  d.situacije = d.situacije || [];
+  d.katalog = d.katalog || [];
+  d.katSel = d.katSel || {};
+  d.zahtjev = d.zahtjev || {};
+  d.zapisi = d.zapisi || [];
+  d.sudionici = d.sudionici || [];
+  d.prostorije = d.prostorije || {};
+  if (!d.prostorije.m1 && d.k1 !== undefined) {
+    d.prostorije.m1 = {};
+    ROOM_FIELDS.forEach(([k]) => { d.prostorije.m1[k] = d[k] || ""; });
+  }
+  d.etaze = (d.etaze && d.etaze.length) ? d.etaze : [{ id: "e0", naziv: "Etaža 1" }];
+  return d;
+}
+
+function loadData(id) {
+  return normalize(JSON.parse(localStorage.getItem(pKey(id)) || "{}"));
+}
+
+let data = loadData(curPid);
+
+function save() { localStorage.setItem(pKey(curPid), JSON.stringify(data)); }
+function saveProjects() {
+  localStorage.setItem(PROJ_KEY, JSON.stringify(projects));
+  localStorage.setItem(ACT_KEY, curPid);
+}
+
+function resetNav() { sub = null; room = null; }
+
+function switchProject(id) {
+  save();
+  curPid = id;
+  data = loadData(curPid);
+  resetNav();
+  saveProjects();
+  render();
+  renderSide();
+}
+
+async function deleteByPid(store, pid, pred) {
+  const all = (await dbReq(store, "readonly", s => s.getAll())) || [];
+  for (const r of all) {
+    if ((r.pid || "p0") === pid && (!pred || pred(r))) {
+      await dbReq(store, "readwrite", s => s.delete(r.id));
+    }
+  }
+}
+
+// ----- Pozadina -----
+function applyBg() {
+  const src = localStorage.getItem(BG_KEY);
+  if (src) document.body.style.setProperty("--bg-img", `url("${src}")`);
+  else document.body.style.removeProperty("--bg-img");
+}
+
+function fileToDataURL(blob) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+
+// ----- IndexedDB -----
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) {
+    dbPromise = new Promise((res, rej) => {
+      const r = indexedDB.open("planer-slike", 3);
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        if (!db.objectStoreNames.contains("slike")) db.createObjectStore("slike", { keyPath: "id", autoIncrement: true });
+        if (!db.objectStoreNames.contains("nacrti")) db.createObjectStore("nacrti", { keyPath: "id", autoIncrement: true });
+        if (!db.objectStoreNames.contains("mediji")) db.createObjectStore("mediji", { keyPath: "id", autoIncrement: true });
+        if (!db.objectStoreNames.contains("dokumenti")) db.createObjectStore("dokumenti", { keyPath: "id", autoIncrement: true });
+      };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  return dbPromise;
+}
+
+async function dbReq(store, mode, fn) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, mode);
+    const req = fn(tx.objectStore(store));
+    tx.oncomplete = () => res(req ? req.result : undefined);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+// ----- Smanjivanje slika -----
+function shrink(file, maxPx, quality) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, maxPx / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * r);
+      c.height = Math.round(img.height * r);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error("toBlob")), "image/jpeg", quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("img")); };
+    img.src = url;
+  });
+}
+
+// ----- Moodboard slike (po prostoriji) -----
+async function addImages(room, files) {
+  const all = (await dbReq("slike", "readonly", s => s.getAll())) || [];
+  const free = MAX_IMG - all.filter(r => mine(r) && r.room === room).length;
+  if (free <= 0) { alert("Već imate 10 slika za ovu prostoriju. Ukloni jednu da dodate novu."); return; }
+  if (files.length > free) alert("Dodat će se samo " + free + " slika (najviše 10 po prostoriji).");
+  for (const f of files.slice(0, free)) {
+    try {
+      const blob = await shrink(f, 800, 0.82);
+      await dbReq("slike", "readwrite", s => s.add({ room, blob, pid: curPid }));
+    } catch (err) {
+      alert("Jedna datoteka nije podržana: " + f.name);
+    }
+  }
+  loadGallery(room);
+}
+
+async function loadGallery(room) {
+  const box = document.getElementById("gal-" + room);
+  if (!box) return;
+  const all = (await dbReq("slike", "readonly", s => s.getAll())) || [];
+  box.innerHTML = all.filter(r => mine(r) && r.room === room).map(it => `
+    <div class="thumb">
+      <img src="${URL.createObjectURL(it.blob)}" alt="">
+      <button class="rm" data-del="${it.id}" data-room="${room}">Ukloni</button>
+    </div>`).join("");
+}
+
+// ----- Nacrti (po etažama) -----
+function floorOf(n) { return n.etaza || data.etaze[0].id; }
+
+async function addNacrti(files, etazaId) {
+  for (const f of files) {
+    if (f.size > 20 * 1024 * 1024) { alert("Datoteka je prevelika (više od 20 MB): " + f.name); continue; }
+    let blob = f;
+    if (f.type.startsWith("image/")) {
+      try { blob = await shrink(f, 2000, 0.9); }
+      catch (err) { alert("Slika nije podržana: " + f.name); continue; }
+    }
+    await dbReq("nacrti", "readwrite", s => s.add({
+      naziv: f.name, verzija: "v1", datum: today(), napomena: "",
+      type: blob.type || f.type, blob, pid: curPid, etaza: etazaId
+    }));
+  }
+  renderSide();
+}
+
+async function updateNac(id, field, value) {
+  const rec = await dbReq("nacrti", "readonly", s => s.get(Number(id)));
+  if (!rec) return;
+  rec[field] = value;
+  await dbReq("nacrti", "readwrite", s => s.put(rec));
+}
+
+// ----- Zapisi (Gradilište) -----
+async function addFoto(zid, files) {
+  const all = (await dbReq("mediji", "readonly", s => s.getAll())) || [];
+  const free = MAX_FOTO - all.filter(r => mine(r) && r.zid === zid && r.kind === "foto").length;
+  if (free <= 0) { alert("Već imate 20 fotografija u ovom zapisu."); return; }
+  for (const f of files.slice(0, free)) {
+    try {
+      const blob = await shrink(f, 1200, 0.85);
+      await dbReq("mediji", "readwrite", s => s.add({ pid: curPid, zid, kind: "foto", type: "image/jpeg", blob, naziv: f.name }));
+    } catch (err) {
+      alert("Slika nije podržana: " + f.name);
+    }
+  }
+  loadMedia(zid);
+}
+
+async function addAudioFile(zid, f) {
+  if (f.size > 20 * 1024 * 1024) { alert("Audio datoteka je prevelika (više od 20 MB)."); return; }
+  await dbReq("mediji", "readwrite", s => s.add({ pid: curPid, zid, kind: "audio", type: f.type, blob: f, naziv: f.name }));
+  loadMedia(zid);
+}
+
+let recState = null;
+async function toggleRec(zid) {
+  if (recState) { recState.mr.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) {
+    alert("Snimanje nije podržano na ovom uređaju. Koristite 'Audio datoteka'.");
+    return;
+  }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (err) { alert("Pristup mikrofonu nije dopušten."); return; }
+  const chunks = [];
+  const mr = new MediaRecorder(stream);
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    const blob = new Blob(chunks, { type: mr.mimeType || "audio/mp4" });
+    await dbReq("mediji", "readwrite", s => s.add({ pid: curPid, zid, kind: "audio", type: blob.type, blob, naziv: "Snimka " + today() }));
+    recState = null;
+    document.querySelectorAll(`[data-rec="${zid}"]`).forEach(b => b.textContent = "Snimi audio");
+    loadMedia(zid);
+  };
+  recState = { mr, zid };
+  mr.start();
+  document.querySelectorAll(`[data-rec="${zid}"]`).forEach(b => b.textContent = "Zaustavi snimanje");
+}
+
+async function loadMedia(zid) {
+  const box = document.getElementById("med-" + zid);
+  if (!box) return;
+  const all = (await dbReq("mediji", "readonly", s => s.getAll())) || [];
+  box.innerHTML = all.filter(r => mine(r) && r.zid === zid).map(m => m.kind === "audio"
+    ? `<div class="medrow">
+         <audio controls src="${URL.createObjectURL(m.blob)}"></audio>
+         <button class="rm" data-delmed="${m.id}" data-zid="${zid}">Ukloni</button>
+       </div>`
+    : `<div class="thumb">
+         <img src="${URL.createObjectURL(m.blob)}" alt="">
+         <button class="rm" data-delmed="${m.id}" data-zid="${zid}">Ukloni</button>
+       </div>`).join("");
+}
+
+function zapisiHTML() {
+  const list = [...data.zapisi].sort((a, b) => b.datum.localeCompare(a.datum));
+  return `
+    <div class="f"><label for="zab">Opće bilješke</label>
+      <textarea id="zab" data-k="zab"></textarea></div>
+    <div class="btns"><button class="btn" data-newzap="">+ Novi dnevni zapis</button></div>
+    ${list.length ? "" : '<p class="hint">Još nema zapisa. Dodajte prvi zapis za danas.</p>'}
+    ${list.map(z => `
+      <div class="room">
+        <div class="f"><label>Datum</label>
+          <input type="date" data-zpid="${z.id}" data-zpf="datum" value="${esc(z.datum)}"></div>
+        <div class="f"><label>Zapis (tekst)</label>
+          <textarea data-zpid="${z.id}" data-zpf="tekst">${esc(z.tekst)}</textarea></div>
+        <div class="btns">
+          <label class="upl">+ Fotografije<input type="file" accept="image/*" multiple class="fileFoto" data-zid="${z.id}"></label>
+          <label class="upl">+ Audio datoteka<input type="file" accept="audio/*" class="fileAudio" data-zid="${z.id}"></label>
+          <button class="btn" data-rec="${z.id}">Snimi audio</button>
+        </div>
+        <div class="gal" id="med-${z.id}"></div>
+        <div class="btns"><button class="del" data-delzap="${z.id}">Obriši zapis</button></div>
+      </div>`).join("")}`;
+}
+
+function kalHTML() {
+  const first = new Date(calY, calM, 1);
+  const offset = (first.getDay() + 6) % 7;
+  const days = new Date(calY, calM + 1, 0).getDate();
+  const counts = {};
+  data.zapisi.forEach(z => { counts[z.datum] = (counts[z.datum] || 0) + 1; });
+  let cells = "";
+  for (let i = 0; i < offset; i++) cells += `<span></span>`;
+  for (let d = 1; d <= days; d++) {
+    const ds = `${calY}-${String(calM + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    cells += `<button class="day ${counts[ds] ? "has" : ""} ${ds === calSel ? "sel" : ""}" data-day="${ds}">${d}</button>`;
+  }
+  const list = data.zapisi.filter(z => z.datum === calSel);
+  const mName = first.toLocaleDateString("hr-HR", { month: "long", year: "numeric" });
+  return `
+    <div class="calnav"><button class="del" data-calm="-1">‹ Prethodni</button><b>${mName}</b><button class="del" data-calm="1">Sljedeći ›</button></div>
+    <div class="calgrid">
+      ${["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"].map(x => `<span class="hint">${x}</span>`).join("")}
+      ${cells}
+    </div>
+    <h3 style="margin-top:16px">${calSel}</h3>
+    ${list.length ? list.map(z => `<div class="room"><p>${z.tekst ? esc(z.tekst).replace(/\n/g, "<br>") : '<span class="hint">(bez teksta)</span>'}</p></div>`).join("")
+      : '<p class="hint">Nema zapisa za ovaj dan.</p>'}
+    <div class="btns"><button class="btn" data-newzap="${calSel}">+ Zapis za ovaj dan</button></div>`;
+}
+
+// ----- Dokumentacija -----
+function docsHTML(cat) {
+  return `
+    <label class="upl">+ Dodaj datoteku (PDF, Word, Excel, slika; do 20 MB)
+      <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,image/*" multiple class="fileDoc" data-cat="${cat}"></label>
+    <div id="docs-${cat}"></div>`;
+}
+
+async function loadDocs(cat) {
+  const box = document.getElementById("docs-" + cat);
+  if (!box) return;
+  const all = ((await dbReq("dokumenti", "readonly", s => s.getAll())) || []).filter(r => mine(r) && r.cat === cat);
+  box.innerHTML = all.length ? all.map(d => `
+    <div class="room">
+      <a href="${URL.createObjectURL(d.blob)}" target="_blank" rel="noopener">${esc(d.naziv)}</a>
+      <div class="hint">Dodano: ${esc(d.datum)}</div>
+      <div class="btns"><button class="del" data-deldoc="${d.id}" data-cat="${cat}">Obriši</button></div>
+    </div>`).join("") : '<p class="hint">Još nema datoteka.</p>';
+}
+
+async function addDocs(cat, files) {
+  for (const f of files) {
+    if (f.size > 20 * 1024 * 1024) { alert("Datoteka je prevelika (više od 20 MB): " + f.name); continue; }
+    await dbReq("dokumenti", "readwrite", s => s.add({ pid: curPid, cat, naziv: f.name, type: f.type, blob: f, datum: today() }));
+  }
+  loadDocs(cat);
+}
+
+// ----- Sudionici -----
+function sudHTML() {
+  return `
+    <div class="kat-grid">
+      <div class="f"><label for="sUloga">Uloga (npr. izvođač, arhitekt, električar)</label><input id="sUloga"></div>
+      <div class="f"><label for="sIme">Ime / firma</label><input id="sIme"></div>
+      <div class="f"><label for="sTel">Telefon</label><input id="sTel" type="tel"></div>
+      <div class="f"><label for="sMail">E-mail</label><input id="sMail" type="email"></div>
+    </div>
+    <div class="f"><label for="sNap">Napomena</label><textarea id="sNap"></textarea></div>
+    <div class="btns"><button class="btn" data-addsud>+ Dodaj sudionika</button></div>
+    ${data.sudionici.length ? data.sudionici.map(s => `
+      <div class="room">
+        <h3>${esc(s.ime || "(bez imena)")}</h3>
+        <p class="hint">${esc(s.uloga)}</p>
+        ${s.tel ? `<p><a href="tel:${esc(s.tel)}">${esc(s.tel)}</a></p>` : ""}
+        ${s.mail ? `<p><a href="mailto:${esc(s.mail)}">${esc(s.mail)}</a></p>` : ""}
+        ${s.napomena ? `<p>${esc(s.napomena).replace(/\n/g, "<br>")}</p>` : ""}
+        <div class="btns"><button class="del" data-delsud="${s.id}">Obriši</button></div>
+      </div>`).join("") : '<p class="hint">Još nema sudionika.</p>'}`;
+}
+
+// ----- Sidebar -----
+async function renderSide() {
+  const side = document.getElementById("side");
+  if (!side) return;
+  const all = ((await dbReq("nacrti", "readonly", s => s.getAll())) || []).filter(mine);
+  const o = k => openSet.has(k) ? "open" : "";
+
+  const floors = data.etaze.map(f => {
+    const list = all.filter(n => floorOf(n) === f.id);
+    return `
+      <details class="dd etz" data-open="f-${f.id}" ${o("f-" + f.id)}>
+        <summary><span id="es_${f.id}">${esc(f.naziv)}</span></summary>
+        <div class="f" style="margin-top:10px"><label for="ef_${f.id}">Naziv etaže</label>
+          <input id="ef_${f.id}" data-ef="${f.id}" value="${esc(f.naziv)}"></div>
+        <label class="upl">+ Dodaj nacrte (JPG, PNG, PDF; do 20 MB)
+          <input type="file" accept="image/*,application/pdf" multiple class="fileNac" data-etaza="${f.id}"></label>
+        ${list.length ? list.map(n => `
+          <div class="room nac">
+            ${n.type.startsWith("image/")
+              ? `<img src="${URL.createObjectURL(n.blob)}" alt="">`
+              : `<a href="${URL.createObjectURL(n.blob)}" target="_blank" rel="noopener">Otvori PDF</a>`}
+            <div class="f" style="margin-top:8px"><label>Naziv</label>
+              <input data-nid="${n.id}" data-nf="naziv" value="${esc(n.naziv)}"></div>
+            <div class="f"><label>Verzija</label>
+              <input data-nid="${n.id}" data-nf="verzija" value="${esc(n.verzija)}"></div>
+            <div class="f"><label>Datum</label>
+              <input type="date" data-nid="${n.id}" data-nf="datum" value="${esc(n.datum)}"></div>
+            <div class="f"><label>Napomena</label>
+              <textarea data-nid="${n.id}" data-nf="napomena">${esc(n.napomena)}</textarea></div>
+            <button class="del" data-delnac="${n.id}">Ukloni nacrt</button>
+          </div>`).join("") : '<p class="hint">Još nema nacrta u ovoj etaži.</p>'}
+        <div class="btns"><button class="del" data-delfloor="${f.id}">Obriši etažu</button></div>
+      </details>`;
+  }).join("");
+
+  const projOpts = projects.map(p => `<option value="${p.id}" ${p.id === curPid ? "selected" : ""}>${esc(p.naziv)}</option>`).join("");
+
+  side.innerHTML = `
+    <details class="dd" data-open="projekt" ${o("projekt")}>
+      <summary>PROJEKT</summary>
+      <div class="f" style="margin-top:10px"><label for="projSel">Aktivni projekt</label>
+        <select id="projSel">${projOpts}</select></div>
+      <div class="btns" style="margin-top:0">
+        <button class="btn" data-newproj>+ Dodaj projekt</button>
+        <button class="del" data-delproj>Obriši projekt</button>
+      </div>
+      <hr>
+      <button class="btn" data-newfloor>+ Dodaj etažu</button>
+    </details>
+
+    <details class="dd" data-open="izgled" ${o("izgled")}>
+      <summary>IZGLED</summary>
+      <details class="dd2" data-open="izg-pozadina" ${o("izg-pozadina")}>
+        <summary>POZADINA</summary>
+        <div style="margin-top:8px"></div>
+        <label class="upl">+ Dodaj sliku<input type="file" accept="image/*" class="fileBg"></label>
+        <div class="btns"><button class="del" id="btnBgRemove">Vrati početnu sliku</button></div>
+      </details>
+      <details class="dd2" data-open="izg-boje" ${o("izg-boje")}>
+        <summary>BOJE</summary>
+        <div style="margin-top:8px">${boyeHTML()}</div>
+      </details>
+      <details class="dd2" data-open="izg-font" ${o("izg-font")}>
+        <summary>FONT</summary>
+        <div style="margin-top:8px">${fontHTML()}</div>
+      </details>
+    </details>
+
+    <details class="dd" data-open="nacrti" ${o("nacrti")}>
+      <summary>NACRTI</summary>
+      ${floors}
+    </details>`;
+  applyIzgled();
+}
+
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (!d || !d.dataset || !d.dataset.open) return;
+  if (d.open) openSet.add(d.dataset.open);
+  else openSet.delete(d.dataset.open);
+}, true);
+
+async function addFloor() {
+  const f = { id: newId("e"), naziv: "Etaža " + (data.etaze.length + 1) };
+  data.etaze.push(f);
+  openSet.add("f-" + f.id);
+  save();
+  renderSide();
+}
+
+async function deleteFloor(id) {
+  if (data.etaze.length < 2) { alert("Mora ostati barem jedna etaža."); return; }
+  if (!confirm("Obrisati etažu i sve nacrte u njoj?")) return;
+  await deleteByPid("nacrti", curPid, n => floorOf(n) === id);
+  data.etaze = data.etaze.filter(f => f.id !== id);
+  save();
+  renderSide();
+}
+
+async function deleteProject() {
+  if (projects.length < 2) { alert("Ne može se obrisati zadnji projekt."); return; }
+  const p = projects.find(x => x.id === curPid);
+  if (!confirm("Obrisati projekt '" + p.naziv + "' i sve njegove podatke, slike i datoteke na ovom uređaju?")) return;
+  const id = curPid;
+  await deleteByPid("slike", id);
+  await deleteByPid("nacrti", id);
+  await deleteByPid("mediji", id);
+  await deleteByPid("dokumenti", id);
+  localStorage.removeItem(pKey(id));
+  projects = projects.filter(x => x.id !== id);
+  curPid = projects[0].id;
+  data = loadData(curPid);
+  resetNav();
+  cur = null;
+  saveProjects();
+  render();
+  renderSide();
+}
+
+function addProject() {
+  const naziv = prompt("Naziv novog projekta:");
+  if (!naziv || !naziv.trim()) return;
+  save();
+  const p = { id: newId("pr"), naziv: naziv.trim() };
+  projects.push(p);
+  curPid = p.id;
+  data = loadData(curPid);
+  resetNav();
+  cur = null;
+  saveProjects();
+  render();
+  renderSide();
+}
+
+// ----- Troškovnik -----
+function troskHTML() {
+  const rows = data.troskovnik.map(it => `
+    <tr>
+      <td><input data-tid="${it.id}" data-tf="grupa" value="${esc(it.grupa)}" placeholder="npr. Rušenje"></td>
+      <td><input data-tid="${it.id}" data-tf="opis" value="${esc(it.opis)}"></td>
+      <td><input data-tid="${it.id}" data-tf="jm" value="${esc(it.jm)}" style="width:60px"></td>
+      <td><input type="number" min="0" step="0.01" data-tid="${it.id}" data-tf="kol" value="${it.kol ?? ""}"></td>
+      <td><input type="number" min="0" step="0.01" data-tid="${it.id}" data-tf="cij" value="${it.cij ?? ""}"></td>
+      <td><span id="tt_${it.id}">0.00 €</span></td>
+      <td><button class="del" data-deltr="${it.id}">×</button></td>
+    </tr>`).join("");
+  return `
+    <table class="wide">
+      <tr><td><b>Grupa</b></td><td><b>Opis stavke</b></td><td><b>JM</b></td><td><b>Količina</b></td>
+          <td><b>Jed. cijena (€)</b></td><td><b>Ukupno</b></td><td></td></tr>
+      ${rows}
+    </table>
+    <button class="btn" data-addtr style="margin-top:10px">+ Nova stavka</button>
+    <p class="tot">Ukupno troškovnik: <span id="tTr">0.00</span> €<br>
+    Budžet minus troškovnik: <span id="tOdst">0.00</span> €</p>
+    <p class="hint">Ukupni budžet unosi se u sekciji Planiranje → Budžet. Negativan broj znači da je troškovnik veći od budžeta.</p>`;
+}
+
+// ----- Situacije -----
+function kumKol(si, tid) {
+  let s = 0;
+  for (let j = 0; j <= si; j++) s += Number(data.situacije[j].stavke?.[tid] || 0);
+  return s;
+}
+
+function sitTotals(si) {
+  const s = data.situacije[si];
+  let iz = 0, kum = 0, paid = 0;
+  data.troskovnik.forEach(it => {
+    const c = Number(it.cij) || 0;
+    iz += Number(s.stavke?.[it.id] || 0) * c;
+    kum += kumKol(si, it.id) * c;
+  });
+  for (let j = 0; j <= si; j++) paid += Number(data.situacije[j].placeno) || 0;
+  return { iz, kum, paid, dug: kum - paid };
+}
+
+function sitBlock(s, si) {
+  const rows = data.troskovnik.map(it => `
+    <tr>
+      <td>${esc(it.opis)}</td><td>${esc(it.jm)}</td><td>${it.kol || 0}</td>
+      <td><input type="number" min="0" step="0.01" data-sid="${s.id}" data-sub="stavka" data-tid="${it.id}"
+           value="${s.stavke?.[it.id] ?? ""}"></td>
+      <td><span id="kum_${s.id}_${it.id}">0</span></td>
+      <td><span id="pct_${s.id}_${it.id}">0</span></td>
+      <td><span id="iz_${s.id}_${it.id}">0.00 €</span></td>
+    </tr>`).join("");
+  return `
+    <div class="room">
+      <h3>Situacija br. ${si + 1}</h3>
+      <div class="f"><label>Datum</label>
+        <input type="date" data-sid="${s.id}" data-sf="datum" value="${esc(s.datum)}"></div>
+      <div class="f"><label>Razdoblje (npr. 1.3. – 31.3.)</label>
+        <input data-sid="${s.id}" data-sf="razdoblje" value="${esc(s.razdoblje)}"></div>
+      <table class="wide">
+        <tr><td><b>Stavka</b></td><td><b>JM</b></td><td><b>Ugovoreno</b></td>
+            <td><b>Stvarna količina (ova situacija)</b></td><td><b>Kumulativno izvedeno</b></td>
+            <td><b>%</b></td><td><b>Iznos situacije</b></td></tr>
+        ${rows}
+      </table>
+      <div class="f" style="margin-top:12px"><label>Plaćeno po ovoj situaciji (€)</label>
+        <input type="number" min="0" step="0.01" data-sid="${s.id}" data-sf="placeno" value="${s.placeno ?? ""}"></div>
+      <p class="tot">Iznos ove situacije: <span id="siz_${s.id}">0.00 €</span><br>
+      Kumulativno izvedeno: <span id="skum_${s.id}">0.00 €</span><br>
+      Ukupno plaćeno do sada: <span id="splac_${s.id}">0.00 €</span><br>
+      Preostalo za platiti: <span id="sdug_${s.id}">0.00 €</span></p>
+      <div class="f"><label>Napomena</label>
+        <textarea data-sid="${s.id}" data-sf="napomena">${esc(s.napomena)}</textarea></div>
+      <button class="del" data-delsit="${s.id}">Obriši situaciju</button>
+    </div>`;
+}
+
+function sitHTML() {
+  return `
+    <button class="btn" data-addsit>+ Nova situacija</button>
+    ${data.troskovnik.length ? "" : '<p class="hint">Prvo unesite stavke u troškovnik.</p>'}
+    ${data.situacije.map((s, si) => sitBlock(s, si)).join("")}`;
+}
+
+// ----- Katalog i zahtjev -----
+function catalogHTML() {
+  const cat = data.katalog;
+  const sel = data.katSel;
+  const z = data.zahtjev;
+
+  const rows = cat.map(p => `
+    <tr>
+      <td><input type="checkbox" data-cs="${p.id}" ${sel[p.id] ? "checked" : ""}></td>
+      <td>${esc(p.naziv)}<br><span class="hint">${esc(p.trgovina)}${p.napomena ? " · " + esc(p.napomena) : ""}</span></td>
+      <td>${Number(p.cijena || 0).toFixed(2)} €</td>
+      <td>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">otvori</a>` : "-"}</td>
+      <td><input type="number" min="1" step="1" style="width:70px" data-cq="${p.id}" value="${sel[p.id] || 1}"></td>
+      <td><button class="del" data-delprod="${p.id}">×</button></td>
+    </tr>`).join("");
+
+  return `
+    <p class="hint">Odaberite proizvode i količinu, upišite svoje podatke i pošaljite zahtjev. Zahtjev ide izravno vama na e-mail.</p>
+
+    <details class="kat-admin">
+      <summary>Uredi katalog (dodaj proizvod)</summary>
+      <div class="kat-grid" style="margin-top:12px">
+        <div class="f"><label for="pTrg">Trgovina</label>
+          <select id="pTrg">${TRGOVINE.map(t => `<option>${t}</option>`).join("")}</select></div>
+        <div class="f"><label for="pNaziv">Naziv proizvoda</label>
+          <input id="pNaziv"></div>
+        <div class="f"><label for="pCij">Cijena (€)</label>
+          <input id="pCij" type="number" min="0" step="0.01"></div>
+        <div class="f"><label for="pLink">Poveznica na proizvod</label>
+          <input id="pLink" placeholder="https://..."></div>
+        <div class="f"><label for="pNap">Napomena (boja, dimenzije)</label>
+          <input id="pNap"></div>
+      </div>
+      <button class="btn" data-addprod>+ Dodaj u katalog</button>
+    </details>
+
+    ${cat.length ? `
+    <table class="wide">
+      <tr><td></td><td><b>Proizvod</b></td><td><b>Cijena</b></td><td><b>Link</b></td>
+          <td><b>Kol.</b></td><td></td></tr>
+      ${rows}
+    </table>
+    <p class="tot">Okvirni zbroj odabranog: <span id="katSum">0.00</span> €</p>`
+    : '<p class="hint">Katalog je prazan. Dodajte proizvode u "Uredi katalog".</p>'}
+
+    <div class="kat-req">
+      <h3>Podaci za zahtjev</h3>
+      <div class="kat-grid">
+        <div class="f"><label for="zIme">Ime i prezime</label>
+          <input id="zIme" data-zf="ime" value="${esc(z.ime)}"></div>
+        <div class="f"><label for="zKon">Kontakt (telefon ili e-mail)</label>
+          <input id="zKon" data-zf="kontakt" value="${esc(z.kontakt)}"></div>
+        <div class="f"><label for="zPro">Projekt / adresa</label>
+          <input id="zPro" data-zf="projekt" value="${esc(z.projekt)}"></div>
+      </div>
+      <div class="f"><label for="zNap">Napomena</label>
+        <textarea id="zNap" data-zf="napomena">${esc(z.napomena)}</textarea></div>
+      <div class="btns">
+        <button class="btn" id="btnKatMail">Pošalji zahtjev e-mailom</button>
+        <button class="btn" id="btnKatPdf">Ispiši / spremi zahtjev kao PDF</button>
+      </div>
+      <p class="hint">Gumb za e-mail otvara vašu poštu s popisom. PDF prije slanja spremite i priložite. Zahtjev se šalje na: ${ZAHTJEV_EMAIL}</p>
+    </div>`;
+}
+
+function katTotal() {
+  let sum = 0;
+  data.katalog.forEach(p => {
+    const q = data.katSel[p.id];
+    if (q) sum += q * (Number(p.cijena) || 0);
+  });
+  set("katSum", sum.toFixed(2));
+}
+
+function katGroups() {
+  const z = data.zahtjev;
+  const items = data.katalog.filter(p => data.katSel[p.id]);
+  let sum = 0;
+  const rows = items.map(p => {
+    const q = data.katSel[p.id];
+    const v = q * (Number(p.cijena) || 0);
+    sum += v;
+    return [
+      p.naziv + " (" + p.trgovina + ")",
+      q + " x " + (Number(p.cijena) || 0).toFixed(2) + " € = " + v.toFixed(2) + " €" +
+      (p.link ? "\nPoveznica: " + p.link : "")
+    ];
+  });
+  const head = [
+    ["Klijent", z.ime || "-"],
+    ["Kontakt", z.kontakt || "-"],
+    ["Projekt / adresa", z.projekt || "-"]
+  ];
+  const tail = [
+    ["Okvirni ukupno", sum.toFixed(2) + " €"],
+    ["Napomena klijenta", z.napomena || "-"]
+  ];
+  return [{ title: "Zahtjev za ponudu", rows: head.concat(rows, tail) }];
+}
+
+// ----- Prostorije -----
+function roomLabel(id) {
+  const r = moodRooms.find(x => x[0] === id);
+  return r ? r[1] : "Prostorija";
+}
+
+function roomTilesHTML() {
+  return `<div class="grid">${moodRooms.map(([k, l], i) =>
+    `<button class="tile ${TONES[i % TONES.length]}" data-prs="${k}"><span class="tlabel">${l}</span></button>`
+  ).join("")}</div>`;
+}
+
+function roomHTML(id) {
+  const rd = data.prostorije[id] || {};
+  return `
+    ${ROOM_FIELDS.map(([k, l]) => `
+      <div class="f"><label for="pr_${id}_${k}">${l}</label>
+        <textarea id="pr_${id}_${k}" data-pr="${id}" data-pf="${k}">${esc(rd[k])}</textarea></div>`).join("")}
+    <h3 style="margin-top:18px">Moodboard</h3>
+    <div class="f"><textarea data-k="${id}" placeholder="Bilješke, boje, materijali..."></textarea></div>
+    <label class="upl">+ Dodaj slike (do ${MAX_IMG})
+      <input type="file" accept="image/*" multiple class="fileIn" data-room="${id}">
+    </label>
+    <div class="gal" id="gal-${id}"></div>`;
+}
+
+// ----- Ostali prikazi -----
+function budgetHTML() {
+  return `
+    <div class="f"><label for="budget">Ukupni budžet (€)</label>
+      <input type="number" id="budget" data-k="budget" min="0" step="0.01"></div>
+    <table class="wide">
+      <tr><td><b>Stavka</b></td><td><b>Procjena (€)</b></td><td><b>Potrošeno (€)</b></td></tr>
+      ${budgetItems.map((n, i) => `
+        <tr><td>${n}</td>
+        <td><input type="number" data-k="be${i}" min="0" step="0.01"></td>
+        <td><input type="number" data-k="bs${i}" min="0" step="0.01"></td></tr>`).join("")}
+    </table>
+    <p class="tot">Ukupna procjena: <span id="tEst">0.00</span> €<br>
+    Ukupno potrošeno: <span id="tSp">0.00</span> €<br>
+    Preostalo od budžeta: <span id="tLeft">0.00</span> €</p>`;
+}
+
+function moodHTML() {
+  return moodRooms.map(([k, l]) => `
+    <div class="room">
+      <h3>${l}</h3>
+      <div class="f"><textarea data-k="${k}" placeholder="Bilješke, boje, materijali..."></textarea></div>
+      <label class="upl">+ Dodaj slike (do ${MAX_IMG})
+        <input type="file" accept="image/*" multiple class="fileIn" data-room="${k}">
+      </label>
+      <div class="gal" id="gal-${k}"></div>
+    </div>`).join("");
+}
+
+function exportHTML() {
+  return `
+    <p class="hint">Odaberite dijelove koji idu u dokument. Zadano su Osnovni podaci i Prostorije.</p>
+    ${exportItems.map(x => `
+      <label class="cb"><input type="checkbox" data-k="${x.cb}" ${x.def ? "checked" : ""}> ${x.label}</label>`).join("")}
+    <div class="f" style="margin-top:12px"><label for="izvEmail">E-mail izvođača</label>
+      <input type="email" id="izvEmail" data-k="izvEmail" placeholder="izvodjac@primjer.hr"></div>
+    <div class="f"><label for="izvIme">Ime izvođača (za pozdrav)</label>
+      <input id="izvIme" data-k="izvIme"></div>
+    <div class="btns">
+      <button class="btn" id="btnPrint">Ispiši / spremi kao PDF</button>
+      <button class="btn" id="btnWord">Preuzmi Word (.doc)</button>
+      <button class="btn" id="btnMail">Pošalji e-mailom</button>
+      <button class="btn" id="btnShare">Podijeli s prilogom (telefon)</button>
+    </div>
+    <p class="hint">Gumb "Podijeli s prilogom" na telefonu šalje Word datoteku izravno u mail.</p>
+
+    <h3 style="margin-top:22px">Dijeljenje s investitorom, dizajnerom i izvođačem</h3>
+    <div class="btns">
+      <button class="btn" id="btnJson">Izvezi podatke (.json)</button>
+      <label class="upl" style="margin:0">Uvezi podatke (.json)
+        <input type="file" accept=".json,application/json" class="fileImp"></label>
+    </div>
+    <p class="hint">Izvoz sprema tekst, troškovnik, situacije, katalog, prostorije, zapise i sudionike. Slike, audio, nacrti i dokumenti se ne uključuju u datoteku i šalju se posebno. Uvoz zamjenjuje podatke na tom uređaju.</p>`;
+}
+
+// ----- Prikaz -----
+function tileHTML(x, i, type) {
+  const cls = `tile ${TONES[i % TONES.length]}`;
+  if (x.url) return `<a class="${cls}" href="${x.url}" target="_blank" rel="noopener"><span class="tlabel">${x.title}</span></a>`;
+  return `<button class="${cls}" data-${type}="${x.id}"><span class="tlabel">${x.title}</span></button>`;
+}
+
+function leafBody(s) {
+  switch (s.kind) {
+    case "rooms": return room ? roomHTML(room) : roomTilesHTML();
+    case "mood": return moodHTML();
+    case "budget": return budgetHTML();
+    case "troskovnik": return troskHTML();
+    case "situacije": return sitHTML();
+    case "catalog": return catalogHTML();
+    case "export": return exportHTML();
+    case "zapisi": return zapisiHTML();
+    case "kalendar": return kalHTML();
+    case "docs": return docsHTML(s.cat);
+    case "sudionici": return sudHTML();
+    default: return s.fields.map(([k, l]) => `
+        <div class="f"><label for="${k}">${l}</label>
+        ${s.short ? `<input id="${k}" data-k="${k}">` : `<textarea id="${k}" data-k="${k}"></textarea>`}
+        </div>`).join("");
+  }
+}
+
+function render() {
+  const top = sections.find(x => x.id === cur);
+  let html;
+
+  if (!top) {
+    html = `<div class="grid">${sections.map((x, i) => tileHTML(x, i, "s")).join("")}</div>`;
+  } else if (top.children && !sub) {
+    html = `<div class="sec">
+      <button class="back" data-back="home">← Početna</button>
+      <h2>${top.title}</h2>
+      <div class="grid">${top.children.map((k, i) => tileHTML(k, i, "c")).join("")}</div>
+    </div>`;
+  } else {
+    const leaf = top.children ? top.children.find(k => k.id === sub) : top;
+    const inRoom = leaf.kind === "rooms" && room;
+    let back;
+    if (inRoom) back = `<button class="back" data-back="room">← Sve prostorije</button>`;
+    else if (top.children) back = `<button class="back" data-back="top">← ${top.title}</button>`;
+    else back = `<button class="back" data-back="home">← Početna</button>`;
+    const title = inRoom ? roomLabel(room) : leaf.title;
+    html = `<div class="sec">${back}<h2>${title}</h2>${leafBody(leaf)}</div>`;
+  }
+
+  document.getElementById("content").innerHTML = html;
+
+  document.querySelectorAll("[data-k]").forEach(el => {
+    const k = el.dataset.k;
+    if (el.type === "checkbox") el.checked = data[k] !== undefined ? !!data[k] : el.defaultChecked;
+    else el.value = data[k] ?? "";
+  });
+
+  const top2 = sections.find(x => x.id === cur);
+  if (top2) {
+    const leaf = top2.children ? (sub ? top2.children.find(k => k.id === sub) : null) : top2;
+    if (leaf) {
+      if (leaf.kind === "mood") moodRooms.forEach(([k]) => loadGallery(k));
+      if (leaf.kind === "rooms" && room) loadGallery(room);
+      if (leaf.kind === "catalog") katTotal();
+      if (leaf.kind === "docs") loadDocs(leaf.cat);
+      if (leaf.kind === "zapisi") data.zapisi.forEach(z => loadMedia(z.id));
+    }
+  }
+
+  recalcAll();
+  applyIzgled();
+  window.scrollTo(0, 0);
+}
+
+// ----- Izračuni -----
+function calc() {
+  let est = 0, sp = 0;
+  budgetItems.forEach((_, i) => {
+    est += Number(data["be" + i] || 0);
+    sp += Number(data["bs" + i] || 0);
+  });
+  const left = Number(data.budget || 0) - sp;
+  set("tEst", est.toFixed(2));
+  set("tSp", sp.toFixed(2));
+  set("tLeft", left.toFixed(2));
+}
+
+function recalcTrosk() {
+  let tot = 0;
+  data.troskovnik.forEach(it => {
+    const v = (Number(it.kol) || 0) * (Number(it.cij) || 0);
+    tot += v;
+    set("tt_" + it.id, v.toFixed(2) + " €");
+  });
+  set("tTr", tot.toFixed(2));
+  set("tOdst", (Number(data.budget || 0) - tot).toFixed(2));
+}
+
+function recalcSit() {
+  data.situacije.forEach((s, si) => {
+    data.troskovnik.forEach(it => {
+      const k = kumKol(si, it.id);
+      const st = Number(s.stavke?.[it.id] || 0);
+      set(`iz_${s.id}_${it.id}`, (st * (Number(it.cij) || 0)).toFixed(2) + " €");
+      set(`kum_${s.id}_${it.id}`, k);
+      set(`pct_${s.id}_${it.id}`, Number(it.kol) ? (k / Number(it.kol) * 100).toFixed(1) + " %" : "-");
+    });
+    const t = sitTotals(si);
+    set(`siz_${s.id}`, t.iz.toFixed(2) + " €");
+    set(`skum_${s.id}`, t.kum.toFixed(2) + " €");
+    set(`splac_${s.id}`, t.paid.toFixed(2) + " €");
+    set(`sdug_${s.id}`, t.dug.toFixed(2) + " €");
+  });
+}
+
+function recalcAll() {
+  calc();
+  recalcTrosk();
+  recalcSit();
+}
+
+// ----- Unos -----
+document.addEventListener("input", e => {
+  const t = e.target;
+
+  if (t.id === "izgColor") {
+    setTarget(izgCur, t.value);
+    applyIzgled();
+    return;
+  }
+
+  if (t.dataset.zf) {
+    data.zahtjev[t.dataset.zf] = t.value;
+    save(); return;
+  }
+
+  if (t.dataset.cq) {
+    if (data.katSel[t.dataset.cq]) {
+      data.katSel[t.dataset.cq] = Math.max(1, Number(t.value) || 1);
+      save(); katTotal();
+    }
+    return;
+  }
+
+  if (t.dataset.ef) {
+    const f = data.etaze.find(x => x.id === t.dataset.ef);
+    if (f) { f.naziv = t.value; save(); set("es_" + f.id, t.value); }
+    return;
+  }
+
+  if (t.dataset.pr) {
+    data.prostorije[t.dataset.pr] = data.prostorije[t.dataset.pr] || {};
+    data.prostorije[t.dataset.pr][t.dataset.pf] = t.value;
+    save(); return;
+  }
+
+  if (t.dataset.zpid) {
+    const z = data.zapisi.find(x => x.id === t.dataset.zpid);
+    if (z) { z[t.dataset.zpf] = t.value; save(); }
+    return;
+  }
+
+  if (t.dataset.k && t.type !== "checkbox") {
+    data[t.dataset.k] = t.value;
+    save(); recalcAll(); return;
+  }
+
+  if (t.dataset.tf) {
+    const it = data.troskovnik.find(x => x.id === t.dataset.tid);
+    if (it) {
+      const f = t.dataset.tf;
+      it[f] = (f === "kol" || f === "cij") ? (Number(t.value) || 0) : t.value;
+      save(); recalcAll();
+    }
+    return;
+  }
+
+  if (t.dataset.sid) {
+    const s = data.situacije.find(x => x.id === t.dataset.sid);
+    if (!s) return;
+    if (t.dataset.sub === "stavka") {
+      s.stavke = s.stavke || {};
+      s.stavke[t.dataset.tid] = Number(t.value) || 0;
+    } else {
+      s[t.dataset.sf] = t.dataset.sf === "placeno" ? (Number(t.value) || 0) : t.value;
+    }
+    save(); recalcAll(); return;
+  }
+
+  if (t.dataset.nid) updateNac(t.dataset.nid, t.dataset.nf, t.value);
+});
+
+document.addEventListener("change", async e => {
+  const t = e.target;
+
+  if (t.id === "projSel") { switchProject(t.value); return; }
+
+  if (t.id === "izgTarget") {
+    izgCur = t.value;
+    document.getElementById("izgColor").value = izg.color[izgCur] || "#7C725C";
+    return;
+  }
+
+  if (t.id === "izgFont") {
+    izg.font = t.value;
+    saveIzg(); applyIzgled();
+    return;
+  }
+
+  if (t.classList.contains("fileFont")) {
+    const f = t.files[0];
+    t.value = "";
+    if (!f) return;
+    if (f.size > 1.5 * 1024 * 1024) { alert("Font je prevelik (više od 1,5 MB)."); return; }
+    const r = new FileReader();
+    r.onload = () => {
+      izg.customFont = r.result;
+      izg.customName = f.name;
+      izg.font = "custom";
+      saveIzg(); applyCustomFontCSS(); applyIzgled(); renderSide();
+    };
+    r.readAsDataURL(f);
+    return;
+  }
+
+  if (t.dataset.cs) {
+    if (t.checked) data.katSel[t.dataset.cs] = data.katSel[t.dataset.cs] || 1;
+    else delete data.katSel[t.dataset.cs];
+    save();
+    const q = document.querySelector(`[data-cq="${t.dataset.cs}"]`);
+    if (q) q.value = data.katSel[t.dataset.cs] || 1;
+    katTotal();
+    return;
+  }
+
+  if (t.classList.contains("fileBg")) {
+    const f = t.files[0];
+    t.value = "";
+    if (!f) return;
+    try {
+      const blob = await shrink(f, 1600, 0.8);
+      localStorage.setItem(BG_KEY, await fileToDataURL(blob));
+      applyBg();
+    } catch (err) {
+      alert("Slika nije podržana: " + f.name);
+    }
+    return;
+  }
+
+  if (t.classList.contains("fileIn")) {
+    const files = Array.from(t.files);
+    t.value = "";
+    await addImages(t.dataset.room, files);
+    return;
+  }
+
+  if (t.classList.contains("fileNac")) {
+    const files = Array.from(t.files);
+    const etazaId = t.dataset.etaza;
+    t.value = "";
+    await addNacrti(files, etazaId);
+    return;
+  }
+
+  if (t.classList.contains("fileFoto")) {
+    const files = Array.from(t.files);
+    const zid = t.dataset.zid;
+    t.value = "";
+    await addFoto(zid, files);
+    return;
+  }
+
+  if (t.classList.contains("fileAudio")) {
+    const f = t.files[0];
+    const zid = t.dataset.zid;
+    t.value = "";
+    if (f) await addAudioFile(zid, f);
+    return;
+  }
+
+  if (t.classList.contains("fileDoc")) {
+    const files = Array.from(t.files);
+    const cat = t.dataset.cat;
+    t.value = "";
+    await addDocs(cat, files);
+    return;
+  }
+
+  if (t.classList.contains("fileImp")) {
+    const f = t.files[0];
+    t.value = "";
+    if (!f) return;
+    try {
+      const obj = JSON.parse(await f.text());
+      if (obj.app !== "planer-renovacije" || !obj.data) throw new Error("format");
+      if (!confirm("Uvoz će zamijeniti podatke u ovom projektu na ovom uređaju. Nastaviti?")) return;
+      data = normalize(obj.data);
+      save();
+      render();
+      renderSide();
+      alert("Podaci su uvezeni.");
+    } catch (err) {
+      alert("Datoteka nije ispravna.");
+    }
+    return;
+  }
+
+  if (t.dataset.k && t.type === "checkbox") {
+    data[t.dataset.k] = t.checked;
+    save();
+  }
+});
+
+// ----- Izvoz -----
+function toHTMLBody(groups) {
+  let h = "<h1>PO ŠPAGI</h1>";
+  if (!groups.length) return h + "<p>Nema odabranih podataka za izvoz.</p>";
+  groups.forEach(g => {
+    h += "<h2>" + esc(g.title) + "</h2><table>";
+    g.rows.forEach(r => {
+      h += '<tr><td style="width:40%;vertical-align:top;"><b>' + esc(r[0]) + "</b></td>" +
+           '<td style="vertical-align:top;">' + esc(r[1]).replace(/\n/g, "<br>") + "</td></tr>";
+    });
+    h += "</table>";
+  });
+  return h;
+}
+
+function toDoc(groups) {
+  return '<html><head><meta charset="utf-8"><title>PO ŠPAGI</title></head>' +
+         '<body style="font-family:Arial">' + toHTMLBody(groups) + "</body></html>";
+}
+
+function toText(groups) {
+  let t = "PO ŠPAGI\n\n";
+  groups.forEach(g => {
+    t += "== " + g.title + " ==\n";
+    g.rows.forEach(r => { t += r[0] + ": " + r[1] + "\n"; });
+    t += "\n";
+  });
+  return t;
+}
+
+function wordBlob(groups) {
+  return new Blob(["\ufeff" + toDoc(groups)], { type: "application/msword" });
+}
+
+function collect() {
+  const out = [];
+  exportItems.forEach(x => {
+    const checked = data[x.cb] !== undefined ? !!data[x.cb] : x.def;
+    if (!checked) return;
+    const s = findSec(x.sec);
+    const g = { title: s.title, rows: [] };
+
+    if (s.kind === "budget") {
+      let est = 0, sp = 0;
+      budgetItems.forEach((n, i) => {
+        const e = Number(data["be" + i] || 0), p = Number(data["bs" + i] || 0);
+        est += e; sp += p;
+        if (e || p) g.rows.push([n, "procjena " + e.toFixed(2) + " €, potrošeno " + p.toFixed(2) + " €"]);
+      });
+      const bud = Number(data.budget || 0);
+      g.rows.push(["Ukupni budžet", bud.toFixed(2) + " €"]);
+      g.rows.push(["Procjena / potrošeno / preostalo",
+        est.toFixed(2) + " € / " + sp.toFixed(2) + " € / " + (bud - sp).toFixed(2) + " €"]);
+    } else if (s.kind === "troskovnik") {
+      let tot = 0;
+      data.troskovnik.forEach(it => {
+        const v = (Number(it.kol) || 0) * (Number(it.cij) || 0);
+        tot += v;
+        g.rows.push([(it.grupa ? it.grupa + ": " : "") + (it.opis || "stavka"),
+          (it.kol || 0) + " " + (it.jm || "") + " x " + (it.cij || 0) + " € = " + v.toFixed(2) + " €"]);
+      });
+      g.rows.push(["UKUPNO troškovnik", tot.toFixed(2) + " €"]);
+    } else if (s.kind === "situacije") {
+      data.situacije.forEach((st, si) => {
+        const t = sitTotals(si);
+        g.rows.push(["Situacija " + (si + 1) + (st.datum ? " (" + st.datum + ")" : ""),
+          "iznos " + t.iz.toFixed(2) + " €, kumulativno " + t.kum.toFixed(2) + " €, plaćeno " +
+          t.paid.toFixed(2) + " €, za platiti " + t.dug.toFixed(2) + " €" +
+          (st.razdoblje ? ", razdoblje " + st.razdoblje : "")]);
+        if (st.napomena) g.rows.push(["Napomena " + (si + 1), st.napomena]);
+      });
+    } else if (s.kind === "rooms") {
+      moodRooms.forEach(([k, l]) => {
+        const rd = data.prostorije[k] || {};
+        ROOM_FIELDS.forEach(([fk, fl]) => {
+          const v = (rd[fk] || "").trim();
+          if (v) g.rows.push([l + ": " + fl, v]);
+        });
+      });
+    } else {
+      s.fields.forEach(([k, l]) => {
+        const v = (data[k] || "").trim();
+        if (v) g.rows.push([l, v]);
+      });
+    }
+    if (g.rows.length) out.push(g);
+  });
+  return out;
+}
+
+// ----- Klikovi -----
+document.addEventListener("click", async e => {
+  const sw = e.target.closest("[data-izg-sw]");
+  if (sw) {
+    setTarget(izgCur, sw.dataset.izgSw);
+    applyIzgled();
+    document.getElementById("izgColor").value = sw.dataset.izgSw;
+    return;
+  }
+
+  if (e.target.closest("[data-izg-save]")) {
+    const c = document.getElementById("izgColor").value;
+    if (!izg.swatches.includes(c)) izg.swatches.push(c);
+    saveIzg(); renderSide();
+    return;
+  }
+
+  if (e.target.closest("[data-izg-reset]")) {
+    izg.color = {};
+    saveIzg(); applyIzgled(); renderSide();
+    return;
+  }
+
+  const nav = e.target.closest("[data-s]");
+  if (nav) { cur = nav.dataset.s; resetNav(); render(); return; }
+
+  const navC = e.target.closest("[data-c]");
+  if (navC) { sub = navC.dataset.c; room = null; render(); return; }
+
+  const bk = e.target.closest("[data-back]");
+  if (bk) {
+    const w = bk.dataset.back;
+    if (w === "room") { room = null; }
+    else if (w === "top") { sub = null; room = null; }
+    else { cur = null; resetNav(); }
+    render();
+    return;
+  }
+
+  const prs = e.target.closest("[data-prs]");
+  if (prs) { room = prs.dataset.prs; render(); return; }
+
+  if (e.target.closest("#btnBgRemove")) {
+    localStorage.removeItem(BG_KEY);
+    applyBg();
+    return;
+  }
+
+  const del = e.target.closest("[data-del]");
+  if (del) {
+    await dbReq("slike", "readwrite", s => s.delete(Number(del.dataset.del)));
+    loadGallery(del.dataset.room);
+    return;
+  }
+
+  const delNac = e.target.closest("[data-delnac]");
+  if (delNac) {
+    await dbReq("nacrti", "readwrite", s => s.delete(Number(delNac.dataset.delnac)));
+    renderSide();
+    return;
+  }
+
+  if (e.target.closest("[data-newproj]")) { addProject(); return; }
+  if (e.target.closest("[data-delproj]")) { deleteProject(); return; }
+  if (e.target.closest("[data-newfloor]")) { addFloor(); return; }
+
+  const delFl = e.target.closest("[data-delfloor]");
+  if (delFl) { deleteFloor(delFl.dataset.delfloor); return; }
+
+  if (e.target.closest("[data-addtr]")) {
+    data.troskovnik.push({ id: newId("t"), grupa: "", opis: "", jm: "", kol: 0, cij: 0 });
+    save(); render(); return;
+  }
+
+  const delTr = e.target.closest("[data-deltr]");
+  if (delTr) {
+    if (!confirm("Obrisati stavku iz troškovnika?")) return;
+    data.troskovnik = data.troskovnik.filter(x => x.id !== delTr.dataset.deltr);
+    save(); render(); return;
+  }
+
+  if (e.target.closest("[data-addsit]")) {
+    data.situacije.push({ id: newId("s"), datum: today(), razdoblje: "", placeno: 0, napomena: "", stavke: {} });
+    save(); render(); return;
+  }
+
+  const delSit = e.target.closest("[data-delsit]");
+  if (delSit) {
+    if (!confirm("Obrisati ovu situaciju?")) return;
+    data.situacije = data.situacije.filter(x => x.id !== delSit.dataset.delsit);
+    save(); render(); return;
+  }
+
+  if (e.target.closest("[data-addprod]")) {
+    const naziv = document.getElementById("pNaziv").value.trim();
+    if (!naziv) { alert("Upišite naziv proizvoda."); return; }
+    data.katalog.push({
+      id: newId("p"),
+      trgovina: document.getElementById("pTrg").value,
+      naziv,
+      cijena: Number(document.getElementById("pCij").value) || 0,
+      link: document.getElementById("pLink").value.trim(),
+      napomena: document.getElementById("pNap").value.trim()
+    });
+    save(); render(); return;
+  }
+
+  const delProd = e.target.closest("[data-delprod]");
+  if (delProd) {
+    if (!confirm("Obrisati proizvod iz kataloga?")) return;
+    const id = delProd.dataset.delprod;
+    data.katalog = data.katalog.filter(p => p.id !== id);
+    delete data.katSel[id];
+    save(); render(); return;
+  }
+
+  // Zapisi i kalendar
+  const nz = e.target.closest("[data-newzap]");
+  if (nz) {
+    data.zapisi.push({ id: newId("z"), datum: nz.dataset.newzap || today(), tekst: "" });
+    sub = "zabiljeske";
+    save(); render(); return;
+  }
+
+  const dz = e.target.closest("[data-delzap]");
+  if (dz) {
+    if (!confirm("Obrisati ovaj zapis i sve fotografije i audio u njemu?")) return;
+    const id = dz.dataset.delzap;
+    await deleteByPid("mediji", curPid, m => m.zid === id);
+    data.zapisi = data.zapisi.filter(z => z.id !== id);
+    save(); render(); return;
+  }
+
+  const rec = e.target.closest("[data-rec]");
+  if (rec) { toggleRec(rec.dataset.rec); return; }
+
+  const dm = e.target.closest("[data-delmed]");
+  if (dm) {
+    await dbReq("mediji", "readwrite", s => s.delete(Number(dm.dataset.delmed)));
+    loadMedia(dm.dataset.zid);
+    return;
+  }
+
+  const cm = e.target.closest("[data-calm]");
+  if (cm) {
+    const dt = new Date(calY, calM + Number(cm.dataset.calm), 1);
+    calY = dt.getFullYear(); calM = dt.getMonth();
+    render(); return;
+  }
+
+  const dy = e.target.closest("[data-day]");
+  if (dy) { calSel = dy.dataset.day; render(); return; }
+
+  // Dokumenti
+  const dd = e.target.closest("[data-deldoc]");
+  if (dd) {
+    if (!confirm("Obrisati datoteku?")) return;
+    await dbReq("dokumenti", "readwrite", s => s.delete(Number(dd.dataset.deldoc)));
+    loadDocs(dd.dataset.cat);
+    return;
+  }
+
+  // Sudionici
+  if (e.target.closest("[data-addsud]")) {
+    const ime = document.getElementById("sIme").value.trim();
+    const uloga = document.getElementById("sUloga").value.trim();
+    if (!ime && !uloga) { alert("Upišite ime ili ulogu."); return; }
+    data.sudionici.push({
+      id: newId("su"), uloga, ime,
+      tel: document.getElementById("sTel").value.trim(),
+      mail: document.getElementById("sMail").value.trim(),
+      napomena: document.getElementById("sNap").value.trim()
+    });
+    save(); render(); return;
+  }
+
+  const delSud = e.target.closest("[data-delsud]");
+  if (delSud) {
+    if (!confirm("Obrisati sudionika?")) return;
+    data.sudionici = data.sudionici.filter(x => x.id !== delSud.dataset.delsud);
+    save(); render(); return;
+  }
+
+  const b = e.target.closest("button");
+  if (!b) return;
+
+  if (b.id === "btnKatMail") {
+    const groups = katGroups();
+    if (!groups[0].rows.length || !data.katSel || !Object.keys(data.katSel).length) {
+      alert("Odaberite barem jedan proizvod.");
+      return;
+    }
+    if (!(data.zahtjev.ime || "").trim()) {
+      alert("Upišite ime i prezime.");
+      return;
+    }
+    let body = "Poštovani,\n\nšaljem zahtjev za ponudu. Popis je u nastavku.\n\n" + toText(groups) +
+      "Ako je PDF priložen, u njemu je cijeli popis.";
+    if (body.length > 1900) {
+      body = body.slice(0, 1900) + "\n\n[Tekst je skraćen. Cijeli popis je u priloženom PDF-u.]";
+    }
+    window.location.href = "mailto:" + ZAHTJEV_EMAIL +
+      "?subject=" + encodeURIComponent("Zahtjev za ponudu - " + data.zahtjev.ime) +
+      "&body=" + encodeURIComponent(body);
+    return;
+  }
+
+  if (b.id === "btnKatPdf") {
+    document.getElementById("printArea").innerHTML = toHTMLBody(katGroups());
+    window.print();
+    return;
+  }
+
+  if (b.id === "btnPrint") {
+    document.getElementById("printArea").innerHTML = toHTMLBody(collect());
+    window.print();
+  }
+
+  if (b.id === "btnWord") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(wordBlob(collect()));
+    a.download = "po-spagi.doc";
+    a.click();
+  }
+
+  if (b.id === "btnJson") {
+    const blob = new Blob([JSON.stringify({ app: "planer-renovacije", verzija: 6, data }, null, 2)],
+                          { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "po-spagi-podaci.json";
+    a.click();
+  }
+
+  if (b.id === "btnMail") {
+    const to = (data.izvEmail || "").trim();
+    if (!to) { alert("Upišite e-mail izvođača."); return; }
+    const ime = (data.izvIme || "").trim();
+    let body = (ime ? "Poštovani " + ime + ",\n\n" : "Poštovani,\n\n") +
+      "šaljem vam popis za renovaciju. Ako je dokument priložen, u njemu je cijeli popis.\n\n" +
+      toText(collect());
+    if (body.length > 1800) {
+      body = body.slice(0, 1800) + "\n\n[Tekst je skraćen. Cijeli popis je u priloženom dokumentu.]";
+    }
+    window.location.href = "mailto:" + encodeURIComponent(to) +
+      "?subject=" + encodeURIComponent("Popis za renovaciju") +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  if (b.id === "btnShare") {
+    const file = new File([wordBlob(collect())], "po-spagi.doc", { type: "application/msword" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: "Popis za renovaciju" }); }
+      catch (err) { /* korisnik je odustao */ }
+    } else {
+      alert("Ovaj uređaj ne podržava slanje datoteke. Koristite 'Preuzmi Word' pa priložite datoteku u e-mail.");
+    }
+  }
+});
+
+// ----- Prijava i pretplata (Supabase) -----
+const SB_URL = "https://adwllfpwkisgkctrvsnq.supabase.co";
+const SB_KEY = "sb_publishable_gQs6NE1zAr9bqoPcovNXwg_hStViYuR";
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
+let appStarted = false;
+
+function setMsg(text, bad) {
+  const el = document.getElementById("authMsg");
+  el.textContent = text;
+  el.style.color = bad ? "#7a3b2a" : "";
+}
+
+function showPane(name) {
+  ["login", "reg", "pay"].forEach(p => { document.getElementById("pane-" + p).hidden = (p !== name); });
+  setMsg("");
+}
+
+// NOVO: čita sve zapise za korisnika i traži bar jedan aktivan
+async function hasAccess(user) {
+  const { data: rows, error } = await sb.from("subscriptions").select("active").eq("user_id", user.id);
+  if (error) {
+    console.error("Provjera pretplate:", error);
+    alert("Greška pri provjeri pretplate: " + error.message);
+    return false;
+  }
+  return (rows || []).some(r => r.active === true);
+}
+
+function lockApp() {
+  document.body.classList.add("locked");
+  document.getElementById("authGate").hidden = false;
+  document.getElementById("userBar").hidden = true;
+}
+
+function unlockApp(user) {
+  document.body.classList.remove("locked");
+  document.getElementById("authGate").hidden = true;
+  document.getElementById("userMail").textContent = user.email;
+  document.getElementById("userBar").hidden = false;
+  if (!appStarted) { appStarted = true; startApp(); }
+}
+
+async function route(session) {
+  if (!session) { lockApp(); showPane("login"); return; }
+  if (await hasAccess(session.user)) { unlockApp(session.user); return; }
+  lockApp();
+  document.getElementById("payMail").textContent = session.user.email;
+  showPane("pay");
+}
+
+// setTimeout izbjegava pozive Supabasea unutar samog callbacka
+sb.auth.onAuthStateChange((event, session) => { setTimeout(() => route(session), 0); });
+
+document.getElementById("btnLogin").addEventListener("click", async () => {
+  const email = document.getElementById("lMail").value.trim();
+  const pass = document.getElementById("lPass").value;
+  if (!email || !pass) { setMsg("Upišite e-mail i lozinku.", true); return; }
+  const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if (error) setMsg("Prijava nije uspjela. Provjerite e-mail i lozinku.", true);
+});
+
+document.getElementById("btnReg").addEventListener("click", async () => {
+  const email = document.getElementById("rMail").value.trim();
+  const pass = document.getElementById("rPass").value;
+  if (!email || pass.length < 6) { setMsg("Upišite e-mail i lozinku (najmanje 6 znakova).", true); return; }
+  const { data: res, error } = await sb.auth.signUp({
+    email, password: pass, options: { emailRedirectTo: window.location.href }
+  });
+  if (error) { setMsg("Registracija nije uspjela: " + error.message, true); return; }
+  if (!res.session) {
+    setMsg("Poslali smo vam e-mail za potvrdu. Potvrdite ga, pa se prijavite.");
+    showPane("login");
+    setMsg("Poslali smo vam e-mail za potvrdu. Potvrdite ga, pa se prijavite.");
+  }
+});
+
+document.getElementById("toReg").addEventListener("click", () => showPane("reg"));
+document.getElementById("toLogin").addEventListener("click", () => showPane("login"));
+
+document.getElementById("btnRecheck").addEventListener("click", async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { showPane("login"); return; }
+  if (await hasAccess(session.user)) { unlockApp(session.user); return; }
+  setMsg("Pretplata još nije aktivna. Ako ste upravo platili, pričekajte nekoliko minuta.", true);
+});
+
+async function logout() {
+  await sb.auth.signOut();
+  location.reload();
+}
+document.getElementById("btnLogout").addEventListener("click", logout);
+document.getElementById("btnLogout2").addEventListener("click", logout);
+
+// ----- Start -----
+function startApp() {
+  saveProjects();
+  render();
+  renderSide();
+}
+applyBg();
+applyCustomFontCSS();
+</script>
+</body>
+</html>
