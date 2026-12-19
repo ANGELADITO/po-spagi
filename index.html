@@ -26,6 +26,7 @@
     --muted: #6e5f4f;
     --font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --photo: url("pozadina.jpg");
+    --xmas-img: url("ukras-okvir.jpg");
   }
 
   [hidden] { display: none !important; }
@@ -278,51 +279,151 @@
     .pdf-tbl thead { display: table-header-group; }
     .pdf-tbl tfoot { display: table-footer-group; }
   }
+
+  /* ===== ULAZNI EKRAN (božićno izdanje, slika ukrasa kao okvir) ===== */
+  .gate.xmas {
+    background-color: #ffffff;
+    background-image: var(--xmas-img);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    align-items: flex-start;
+    padding: 16px 14px 40px;
+  }
+  .xc {
+    position: relative;
+    margin: 30px auto 30px;
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.94);
+    border: 2px solid #c9a45c;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(55,38,24,.22);
+    padding: 26px 24px 22px;
+    text-align: center;
+    font-family: var(--font);
+    color: #372618;
+  }
+  .xc-logo { height: 96px; width: auto; display: block; margin: 0 auto; mix-blend-mode: multiply; }
+  .xc-ribbon {
+    display: inline-block; margin-top: 6px; padding: 4px 22px;
+    background: linear-gradient(#ead7aa, #cfb07a);
+    border-top: 1px solid #a88546; border-bottom: 1px solid #a88546;
+    color: #6b4a1c; font-size: 13px; letter-spacing: 1px;
+  }
+  .xc-promo {
+    margin: 18px 0 12px; padding: 14px 12px;
+    border: 2px solid #c9a45c; border-radius: 6px;
+    background: linear-gradient(#fffdf6, #f5ebd0);
+  }
+  .xc-promo-t { color: #7a1f1f; font-size: 15px; letter-spacing: .4px; font-weight: 600; }
+  .xc-promo p { margin: 6px 0 10px; font-size: 15px; color: #4a3320; }
+  .xc-gift {
+    display: inline-block; padding: 9px 18px;
+    background: linear-gradient(#2f6b45, #1d4a2f); color: #fbf3dc;
+    border: 2px solid #c9a45c; border-radius: 6px; text-decoration: none;
+    font-size: 15px; box-shadow: 0 3px 8px rgba(0,0,0,.2);
+  }
+  .xc-title { font-size: 26px; letter-spacing: 2px; color: #b8914a; margin: 14px 0 4px; font-weight: normal; }
+  .xc label { display: block; text-align: center; font-size: 17px; color: #4a3320; margin: 12px 0 4px; }
+  .xc input {
+    width: 100%; padding: 12px 16px; background: #fffdf7;
+    border: 1.5px solid #c9a45c; border-radius: 18px; font: inherit; font-size: 16px;
+    color: #372618; text-align: center; box-shadow: inset 0 1px 3px rgba(0,0,0,.05);
+  }
+  .xc input:focus { outline: 2px solid #d9bd80; }
+
+  .xc .cijena-box {
+    margin: 18px 0 16px; padding: 10px; border: 1.5px solid #c9a45c;
+    border-radius: 10px; background: #fdf9ef; color: #372618; font-size: 13px; line-height: 1.5;
+  }
+  .xc .cijena-box p { margin: 2px 0; white-space: normal; font-size: 13px; }
+
+  .xc-btn {
+    padding: 11px 38px; background: linear-gradient(#8e2424, #6a1717); color: #f6e7c2;
+    border: 2px solid #c9a45c; border-radius: 6px; font: inherit; font-size: 20px;
+    letter-spacing: .5px; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,.25);
+  }
+  .xc-hint { margin: 16px 0 0; font-size: 16px; color: #4a3320; }
+  .xc .linkbtn { color: #2f6b45; text-decoration: underline; font-size: 16px; }
+  .xc-legal {
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid #c9a45c;
+    display: flex; flex-direction: column; gap: 6px; align-items: center;
+  }
+  .xc-legal .linkbtn { font-size: 15px; }
+  .xc-buy { margin: 14px 0 0; font-size: 15px; }
+  .xc-buy a { color: #2f6b45; }
 </style>
 </head>
 
 <body class="locked">
 
-<div id="authGate" class="gate" hidden>
-  <div class="gate-box">
-    <h2><img class="gate-logo" src="logo.png" alt="PO ŠPAGI"></h2>
-    <div id="authMsg" class="hint" style="text-align:center;min-height:18px;margin-bottom:8px"></div>
+<div id="authGate" class="gate xmas" hidden>
+  <div class="xc">
+    <div class="xc-inner">
+      <img class="xc-logo" src="logo.png" alt="PO ŠPAGI">
+      <div class="xc-ribbon">BLAGDANSKO IZDANJE</div>
 
-    <div id="pane-login">
-      <p class="gate-title">PRIJAVA</p>
-      <div class="f"><label for="lMail">E-mail</label><input id="lMail" type="email" autocomplete="email"></div>
-      <div class="f"><label for="lPass">Lozinka</label><input id="lPass" type="password" autocomplete="current-password"></div>
-
-      <div class="cijena-box">
-        <p>Aktualna cijena (<span id="datumCijene"></span>): 87,50 € s PDV-om (70,00 € + PDV 25 %)</p>
-        <p>Osnovna cijena (od 17.11.2026.): 87,50 € s PDV-om</p>
+      <div class="xc-promo">
+        <div class="xc-promo-t">POKLON BON • BLAGDANSKO DARIVANJE</div>
+        <p>Darujte Po Špagi iskustvo ove sezone! ✨</p>
+        <a class="xc-gift" href="https://buy.stripe.com/eVqeVc0tB8IWgVWfY29Zm06" target="_blank" rel="noopener">🎁 Kupi poklon bon</a>
       </div>
 
-      <div class="btns"><button class="btn" id="btnLogin">Prijava</button></div>
-      <p class="hint" style="margin-top:14px;text-align:center">Nemate račun? <button class="linkbtn" id="toReg">Registrirajte se</button></p>
-    </div>
+      <div id="authMsg" class="hint" style="text-align:center;min-height:18px;margin-bottom:8px"></div>
 
-    <div id="pane-reg" hidden>
-      <p class="gate-title">REGISTRACIJA</p>
-      <div class="f"><label for="rMail">E-mail</label><input id="rMail" type="email" autocomplete="email"></div>
-      <div class="f"><label for="rPass">Lozinka (najmanje 6 znakova)</label><input id="rPass" type="password" autocomplete="new-password"></div>
-      <div class="btns"><button class="btn" id="btnReg">Registracija</button></div>
-      <p class="hint" style="margin-top:14px;text-align:center">Već imate račun? <button class="linkbtn" id="toLogin">Prijavite se</button></p>
-    </div>
+      <div id="pane-login">
+        <h2 class="xc-title">PRIJAVA</h2>
+        <label for="lMail">E-mail</label>
+        <div class="xc-field">
+          <input id="lMail" type="email" autocomplete="email">
+        </div>
+        <label for="lPass">Lozinka</label>
+        <div class="xc-field">
+          <input id="lPass" type="password" autocomplete="current-password">
+        </div>
 
-    <div id="pane-pay" hidden>
-      <p class="hint" style="text-align:center">Prijavljeni ste kao <b id="payMail"></b>, ali pristup još nije aktivan.</p>
-      <div class="btns" style="justify-content:center">
-        <a class="btn" href="https://buy.stripe.com/28EaEW9078IW6hi27c9Zm04" target="_blank" rel="noopener">Kupi pristup</a>
-        <button class="del" id="btnRecheck">Već sam platio, provjeri</button>
+        <div class="cijena-box">
+          <p>Aktualna cijena (<span id="datumCijene"></span>): 87,50 € s PDV-om (70,00 € + PDV 25 %)</p>
+          <p>Osnovna cijena (od 10.9.2026.): 87,50 € s PDV-om</p>
+        </div>
+
+        <div class="btns"><button class="xc-btn" id="btnLogin">Prijava</button></div>
+        <p class="xc-hint">Nemate račun? <button class="linkbtn" id="toReg">Registrirajte se</button></p>
       </div>
-      <div class="btns" style="justify-content:center"><button class="linkbtn" id="btnLogout2">Odjava</button></div>
-    </div>
 
-    <div class="legal-links">
-      <button class="linkbtn" data-doc="privacy,terms,complaint,cookies,payment,accounting">POLITIKA PRIVATNOSTI I UVJETI KORIŠTENJA</button>
-      <button class="linkbtn" data-cjenik>CJENIK (CSV)</button>
-      <button class="linkbtn" data-doc="copyright">AUTORSKA PRAVA</button>
+      <div id="pane-reg" hidden>
+        <h2 class="xc-title">REGISTRACIJA</h2>
+        <label for="rMail">E-mail</label>
+        <div class="xc-field">
+          <input id="rMail" type="email" autocomplete="email">
+        </div>
+        <label for="rPass">Lozinka (najmanje 6 znakova)</label>
+        <div class="xc-field">
+          <input id="rPass" type="password" autocomplete="new-password">
+        </div>
+        <div class="btns"><button class="xc-btn" id="btnReg">Registracija</button></div>
+        <p class="xc-hint">Već imate račun? <button class="linkbtn" id="toLogin">Prijavite se</button></p>
+      </div>
+
+      <div id="pane-pay" hidden>
+        <p class="xc-hint" style="margin-top:0">Prijavljeni ste kao <b id="payMail"></b>, ali pristup još nije aktivan.</p>
+        <div class="btns" style="justify-content:center">
+          <a class="xc-gift" href="https://buy.stripe.com/28EaEW9078IW6hi27c9Zm04" target="_blank" rel="noopener">Kupi pristup</a>
+          <button class="xc-btn" style="font-size:16px;padding:9px 16px" id="btnRecheck">Već sam platio, provjeri</button>
+        </div>
+        <div class="btns" style="justify-content:center"><button class="linkbtn" id="btnLogout2">Odjava</button></div>
+      </div>
+
+      <div class="xc-legal">
+        <button class="linkbtn" data-doc="privacy,terms,complaint,cookies,payment,accounting">POLITIKA PRIVATNOSTI I UVJETI KORIŠTENJA</button>
+        <button class="linkbtn" data-cjenik>CJENIK (CSV)</button>
+        <button class="linkbtn" data-doc="copyright">AUTORSKA PRAVA</button>
+      </div>
+
+      <p class="xc-buy">
+        <a href="https://buy.stripe.com/28EaEW9078IW6hi27c9Zm04" target="_blank" rel="noopener">Kupi aplikaciju</a>
+      </p>
     </div>
   </div>
 </div>
@@ -431,7 +532,7 @@
   <p>Obvezujete se da aplikaciju nećete koristiti za nezakonite radnje, pokušaje neovlaštenog pristupa tuđim podacima ni za ometanje rada sustava.</p>
 
   <h3>5. Cijena i plaćanje</h3>
-  <p>Pretplata za PO ŠPAGI iznosi <b>87,50 € s PDV-om (70,00 € + PDV 25 %)</b> godišnje. Plaćanje se obavlja putem Stripea. Cijena koja se prikazuje prije plaćanja je aktualna cijena. Osnovna cijena bit će prikazana uz aktualnu cijenu u skladu s propisima koji stupaju na snagu 17. studenoga 2026. <span class="upozorenje">[provjeriti s računovođom: obnavljanje pretplate, otkazivanje i povrat]</span></p>
+  <p>Pretplata za PO ŠPAGI iznosi <b>87,50 € s PDV-om (70,00 € + PDV 25 %)</b> godišnje. Plaćanje se obavlja putem Stripea. Cijena koja se prikazuje prije plaćanja je aktualna cijena. Osnovna cijena bit će prikazana uz aktualnu cijenu u skladu s propisima koji stupaju na snagu 10. rujna 2026. <span class="upozorenje">[provjeriti s računovođom: obnavljanje pretplate, otkazivanje i povrat]</span></p>
 
   <h3>6. Ograničenje odgovornosti</h3>
   <p>Proračuni, kalkulacije i ostali alati u aplikaciji služe vođenju evidencije i ne zamjenjuju stručno savjetovanje. Odluke o gradnji, troškovima, materijalima i konstrukciji preporuka je uvijek da donosite uz konzultacije s ovlaštenim stručnjacima (npr. inženjerima, arhitektima, izvođačima).</p>
@@ -497,7 +598,7 @@
     <li>Dito Design d.o.o. izdaje račune za pružene usluge u skladu s hrvatskim propisima o računovodstvu i porezu na dodanu vrijednost.</li>
     <li>Uz plaćanje dobivate potvrdu o uplati od Stripea. Ona nije račun za PDV. Službeni račun izdaje Dito Design iz svog sustava, s brojem računa i OIB-om tvrtke. <span class="upozorenje">[provjeriti s računovođom: treba li se zasebno slati račun i pod kojim uvjetima]</span></li>
     <li>Podaci o uplatama, računima i kupcima čuvaju se onoliko dugo koliko zahtijevaju računovodstveni i porezni propisi. <span class="upozorenje">[provjeriti s računovođom: točno razdoblje čuvanja, trenutno prema zakonu o računovodstvu]</span></li>
-    <li><b>Cijena i osnovna cijena:</b> od 17. studenoga 2026. na stranici se prikazuje aktualna cijena uz osnovnu cijenu, u skladu s odredbama Narodnih novina 132/2026. <span class="upozorenje">[provjeriti: format prikaza i objava strojno čitljivog cjenika]</span></li>
+    <li><b>Cijena i osnovna cijena:</b> od 10. rujna 2026. na stranici se prikazuje aktualna cijena uz osnovnu cijenu, u skladu s odredbama Narodnih novina 132/2026. <span class="upozorenje">[provjeriti: format prikaza i objava strojno čitljivog cjenika]</span></li>
     <li>Cijene se prikazuju u eurima. Ako se primjenjuje PDV, iznos PDV-a iskazuje se na računu i na stranici plaćanja.</li>
   </ul>
 </template>
@@ -770,7 +871,7 @@ function preuzmiCjenik() {
   const zaglavlje = ["sifra", "naziv", "jedinica", "osnovna_cijena_s_pdv_eur", "aktualna_cijena_bez_pdv_eur",
                      "pdv_stopa_posto", "aktualna_cijena_s_pdv_eur", "valuta", "datum_azuriranja", "osnovna_cijena_vrijedi_od"];
   const redak = ["PO-SPAGI-GODISNJA", "PO ŠPAGI - godišnja pretplata", "godina", "87.50", "70.00",
-                 "25", "87.50", "EUR", iso, "2026-11-17"];
+                 "25", "87.50", "EUR", iso, "2026-09-10"];
   const sadrzaj = "\ufeff" + [zaglavlje, redak].map(r => r.join(";")).join("\r\n") + "\r\n";
   const blob = new Blob([sadrzaj], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
@@ -3448,4 +3549,3 @@ syncMedia();
 
 </body>
 </html>
-<!DOCTYPE html>
