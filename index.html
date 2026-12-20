@@ -281,10 +281,10 @@
 
   /* ===== ULAZNI EKRAN (božićni okvir) =====
      --xmas-img   : URL slike ukras-okvir.jpg iz Supabase Storagea (bucket mora biti javan)
-     --xmas-ratio : omjer širine i visine slike, npr. 400 / 560 (zamijenite dimenzijama svoje JPG slike) */
+     --xmas-ratio : omjer širine i visine slike (756 / 1344) */
   :root {
-    --xmas-img: url("https://adwllfpwkisgkctrvsnq.supabase.co/storage/v1/object/public/BUCKET_NAME/ukras-okvir.jpg");
-    --xmas-ratio: 400 / 560;
+    --xmas-img: url("https://adwllfpwkisgkctrvsnq.supabase.co/storage/v1/object/public/planer/ukras-okvir.jpg");
+    --xmas-ratio: 756 / 1344;
   }
 
   .gate.xmas {
@@ -293,7 +293,7 @@
     padding: 0;
     overflow: hidden;
   }
-  /* Okvir staje u ekran i zadržava omjer slike (bez obrezivanja) */
+  /* Okvir staje cijeli u ekran i zadržava omjer slike (bez obrezivanja) */
   .xframe {
     position: relative;
     width: min(100vw, calc(100vh * var(--xmas-ratio)));
@@ -305,7 +305,7 @@
     justify-content: center;
     box-sizing: border-box;
   }
-  /* Kartica: širina i visina u odnosu na okvir, a fontovi u vh/vw da sve stane bez scrollanja */
+  /* Kartica: sve u odnosu na visinu ekrana, da cijela prijava stane bez scrollanja */
   .xc {
     position: relative;
     width: 84%;
